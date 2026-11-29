@@ -1,4 +1,4 @@
-// [plugin] jim-restapi/src/index.ts
+// [plugin] restapi/src/index.ts
 //
 // Config-driven REST client: requests on the left, last response on the right.
 // (Merged from shell.ts, data.ts, render.ts, commands.ts and index.ts.)
@@ -13,6 +13,7 @@ import {
   definePlugin,
   pluginDataDir,
   pluginDataFile,
+  pluginConfigDir,
   type ExecutionContext,
   type WidgetCliCommand,
   type WidgetCliContext,
@@ -36,14 +37,15 @@ const shPath = (p: string) =>
 
 // ── Storage (plugin data dir, created by the SDK) ───────────────────────────
 const DIR = pluginDataDir();
-const F_CONFIG = pluginDataFile("config");
+const CONFIGS_DIR = pluginConfigDir();                 // <data>/config/ (seeded by install.sh)
+const F_CONFIG = pluginDataFile("active_config");      // state file: name of the active config
 const F_SELECTED = pluginDataFile("selected");
 const F_STATUS = pluginDataFile("status");
 const F_OUT = pluginDataFile("out");
 const F_COPIED = pluginDataFile("copied"); // "yes" | "no" | absent
 
-const CONFIGS_DIR = `${DIR}/configs`;
-// `configs/` is a user-facing subfolder (users drop *.json files there).
+// Config files (*.json) live in <plugin-data>/config/, seeded from the plugin's
+// own config/ folder by install.sh (never overwriting the user's edits).
 const PRE = `mkdir -p "${CONFIGS_DIR}"`;
 const CONFIGS_HINT = `${CONFIGS_DIR}/`;
 const DEFAULT_VARIABLE_DIR = `${DIR}/_variables`;
@@ -423,7 +425,7 @@ function buildContent(ctx: ExecutionContext, st: State): WidgetContent {
       id: `${OWNS}:${r.req_tag}`,
       // NOTE: `style` on WidgetItem is a guess (sections accept it, see `panel`).
       // If the SDK names it differently, adjust here.
-      style: { background: c.bg1, borderRadius: 6, padding: 4, marginBottom: 4 },
+      style: { background: c.bg1, borderRadius: 6, padding: 4, margin: 4 },
       attribute: {
         label1: middle(r.req_title ?? r.req_tag, TITLE_MAX),
         color1: r.req_tag === st.selected ? c.yellow : c.fg,

@@ -11,11 +11,8 @@
     "typecheck": "tsc --noEmit"
   },
   "jimcast": {
-    "capabilities": [
-      "shell",
-      "widget-cli"
-    ],
-    "app_config": "app_config.json"
+    "capabilities": ["shell", "widget-cli", "widget-keys"],
+    "config": "config"
   },
   "devDependencies": {
     "@jimcast/protocol": "link:../../../jimcast-sdk/packages/protocol",
