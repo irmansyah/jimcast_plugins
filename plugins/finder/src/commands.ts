@@ -5,12 +5,11 @@ import type {
 import { readFinderStatus, currentFolder, type FinderStatus } from "./data.js";
 import { cliItem, rowPathOf, ROW_PREFIX, OWNS } from "./render.js";
 import {
-  shq, parentOf, seq, guarded, loadState, loadInitDirs,
+  shq, parentOf, seq, guarded, loadState, loadInitDirs, HOME,
   selectCmd, leftCmd, rightCmd, markCmd, unmarkCmd, toggleMarkCmd, selectAllCmd,
   CLEAR_MARKS_CMD, ZIP_MARKED_CMD, TRASH_ASK_CMD, TRASH_CANCEL_CMD, TRASH_CONFIRMED_CMD,
   TOGGLE_HIDDEN_CMD, TOGGLE_SORT_CMD, TOGGLE_PICKER_CMD, yankCmd, pasteCmd, openCmd, revealCmd,
 } from "./shell.js";
-import { resolve } from "node:path";
 
 // ═══ CLI: `jimcast widget command <widget> <command> [args...]` ═════════════
 // <widget> is the widget's catalog alias or its full id
@@ -54,6 +53,23 @@ async function needMarks(ctx: WidgetCliContext): Promise<FinderStatus> {
   return st;
 }
 
+/**
+ * Select `p`, then, if it is a folder, step into it (select its first entry, like the Right key).
+ * Selecting first also covers an empty folder: it stays selected and its column shows "(empty)".
+ * Returns true when `p` is a folder.
+ */
+async function goInto(ctx: WidgetCliContext, p: string, tag: string): Promise<boolean> {
+  const d = await ctx.exec(`if [ -d ${shq(p)} ]; then echo y; fi`);
+  const isDir = d.stdout.trim() === "y";
+  await ctx.dispatch(cliItem(ctx, `${tag}-select`, selectCmd(p)), { focus: { id: `${ROW_PREFIX}${p}` } });
+  if (isDir) {
+    await ctx.dispatch(cliItem(ctx, `${tag}-enter`, rightCmd(p)), {
+      focus: { id: `${ROW_PREFIX}${p}`, prefix: `${ROW_PREFIX}${p}/` },
+    });
+  }
+  return isDir;
+}
+
 const markedCount = async (ctx: WidgetCliContext) =>
   `${(await readFinderStatus(ctx)).marked.length} marked`;
 
@@ -88,7 +104,15 @@ export const CLI_COMMANDS: WidgetCliCommand[] = [
   { id: "marked", title: "Print the marked paths, one per line", run: async (ctx) => (await readFinderStatus(ctx)).marked.join("\n") },
 
   selectCommand,
-  { ...selectCommand, id: "cd", title: "Alias of select" },
+  {
+    id: "cd", args: ["[path]"], title: "Go into a folder (a file is just selected). No path: home.",
+    async run(ctx) {
+      const [given] = positional(ctx);
+      const p = given ? (await existingPaths(ctx, [given]))[0] : HOME;
+      const isDir = await goInto(ctx, p, "cd");
+      return isDir ? `In ${p}` : `Selected ${p}`;
+    },
+  },
   {
     id: "up", args: ["[path]"], title: "Select the parent (the Left key)",
     async run(ctx) {
@@ -191,21 +215,13 @@ export const CLI_COMMANDS: WidgetCliCommand[] = [
       return "Moved the marked items to the Trash.";
     },
   },
-
   {
     id: "open", args: ["[path]"], title: "Open in the jimcast Finder (shows the bar)",
     description: "A folder shows its contents, a file shows its preview. `launch` opens with the default app instead.",
     async run(ctx) {
       const [given] = positional(ctx);
       const p = given ? (await existingPaths(ctx, [given]))[0] : (await readFinderStatus(ctx)).selected;
-      const d = await ctx.exec(`if [ -d ${shq(p)} ]; then echo y; fi`);
-      const isDir = d.stdout.trim() === "y";
-
-      // Select first (also covers an empty folder), then step into a folder.
-      await ctx.dispatch(cliItem(ctx, "open-select", selectCmd(p)), { focus: { id: `${ROW_PREFIX}${p}` } });
-      if (isDir) {
-        await ctx.dispatch(cliItem(ctx, "open-enter", rightCmd(p)), { focus: { id: `${ROW_PREFIX}${p}`, prefix: `${ROW_PREFIX}${p}/` } });
-      }
+      await goInto(ctx, p, "open");
       ctx.showBar();
       return `Opened ${p}`;
     },

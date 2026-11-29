@@ -12,7 +12,8 @@
   },
   "jimcast": {
     "capabilities": ["shell", "widget-cli", "widget-keys"],
-    "core_commands": ["view"]
+    "core_commands": ["view"],
+    "config": "config"
   },
   "devDependencies": {
     "@jimcast/sdk": "link:../../../jimcast-sdk/packages/sdk",

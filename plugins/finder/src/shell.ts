@@ -1,5 +1,5 @@
-// [plugin] jim-finder/src/shell.ts
-import { pluginDataFile, type ExecutionContext } from "@jimcast/sdk";
+// [plugin] finder/src/shell.ts
+import { pluginDataFile, pluginConfigFile, type ExecutionContext } from "@jimcast/sdk";
 
 export type Exec = Pick<ExecutionContext, "exec" | "storage">;
 /** A mutation: a shell string, or a function that works on state / runs shell. */
@@ -168,7 +168,7 @@ export const revealCmd = (path: string) => `open -R ${shq(path)}`;
 //   ["~/Downloads", "/Volumes"]
 //   [{ "name": "Projects", "path": "~/dev" }, "~/Documents"]
 //   { "dirs": [ ...either of the above... ] }
-export const INIT_DIRS_FILE = pluginDataFile("init_dirs.json");
+export const INIT_DIRS_FILE = pluginConfigFile("init_dirs.json");
 export interface InitDir { name: string; path: string }
 
 export async function loadInitDirs(ctx: Exec): Promise<InitDir[]> {
