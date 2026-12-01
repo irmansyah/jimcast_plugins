@@ -164,10 +164,6 @@ export const openCmd = (path: string) => `open ${shq(path)}`;
 export const revealCmd = (path: string) => `open -R ${shq(path)}`;
 
 // ── defined directories (init_dirs.json in the plugin data dir) ─────────────
-// Accepted shapes:
-//   ["~/Downloads", "/Volumes"]
-//   [{ "name": "Projects", "path": "~/dev" }, "~/Documents"]
-//   { "dirs": [ ...either of the above... ] }
 export const INIT_DIRS_FILE = pluginConfigFile("init_dirs.json");
 export interface InitDir { name: string; path: string }
 

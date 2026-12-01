@@ -102,4 +102,4 @@ src-tauri/gen/
 .DS_Store
 .env
 
-
+/plugins/*/config/
