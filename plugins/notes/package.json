@@ -15,7 +15,7 @@
       "shell",
       "widget-cli"
     ],
-    "app_config": "app_config.json"
+    "config": "config"
   },
   "devDependencies": {
     "@jimcast/protocol": "link:../../../jimcast-sdk/packages/protocol",

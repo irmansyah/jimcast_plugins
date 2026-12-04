@@ -1,4 +1,4 @@
-// [plugin] jim-finder/src/render.ts
+// [plugin] finder/src/render.ts
 import { pluginId, type ExecutionContext, WidgetContent, WidgetItem } from "@jimcast/sdk";
 import { loadFinderState, loadImageSrc } from "./data.js";
 import { fileCategory, type FileCategory } from "./colors.js";

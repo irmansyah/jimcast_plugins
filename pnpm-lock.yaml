@@ -252,6 +252,24 @@ importers:
         specifier: ^5.6.0
         version: 5.9.3
 
+  plugins/settings:
+    devDependencies:
+      '@jimcast/protocol':
+        specifier: link:../../../jimcast-sdk/packages/protocol
+        version: link:../../../jimcast-sdk/packages/protocol
+      '@jimcast/sdk':
+        specifier: link:../../../jimcast-sdk/packages/sdk
+        version: link:../../../jimcast-sdk/packages/sdk
+      '@types/node':
+        specifier: ^22.0.0
+        version: 22.20.7
+      tsdown:
+        specifier: '>=0.15.0'
+        version: 0.23.7(typescript@5.9.3)
+      typescript:
+        specifier: ^5.6.0
+        version: 5.9.3
+
   plugins/team-presence:
     devDependencies:
       '@jimcast/protocol':
