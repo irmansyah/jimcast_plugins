@@ -5,67 +5,67 @@ description: Write, review, debug or port jimcast plugins (external widgets buil
 
 # jimcast-plugin
 
-A jimcast plugin is a small Node program that renders **widgets** (data, not HTML)
-into the jimcast command bar. This repo has 4 real plugins and 2 examples; copy
-them instead of inventing structure.
+A jimcast plugin is a Node program that renders **widgets** (plain data, not HTML) into the jimcast command bar.
+Users interact by keyboard, mouse and CLI. The plugin never draws: it returns a `WidgetContent` tree and attaches action closures to items.
 
-## Fast path (do this first)
+## Fast path
 
-1. `./scripts/new-plugin.sh <name>` scaffolds `plugins/<name>` from `templates/plugin`.
-2. Edit `src/render.ts` (the look), `src/shell.ts` (state + scripts), `src/commands.ts` (CLI).
-3. `pnpm install && pnpm typecheck`
-4. `./scripts/install.sh <name>` builds and copies to `~/.jimcast/plugins/<package name>/`.
-   It detects the flavor itself: `tsdown.config.ts` = native widget plugin (what you want), `vite.config.ts` = react webview plugin.
-5. Add the panel entry to `config_section.json` and reload jimcast-core.
-
-Smallest working code: `examples/hello/src/index.ts` (1 file). Full shape:
-`examples/counter/` (state file + buttons + CLI). Rich UI: `plugins/pomodoro`, `plugins/colors`.
+1. Scaffold `plugins/<name>` (`./scripts/new-plugin.sh <name>`) or copy a finished plugin; rename the package, the id prefix and the state files.
+2. Edit `src/render.ts` (the view), `src/shell.ts` (state + scripts), `src/commands.ts` (CLI + keys), `src/index.ts` (wiring).
+3. `pnpm install && pnpm typecheck && pnpm build`.
+4. `./scripts/install.sh <name>` builds and copies `dist/` + `package.json` to `<home>/plugins/<package name>/` and seeds `config/` into `<home>/plugin-data/<package name>/config/` (never overwriting). `<home>` is `~/.jimcast` (default, `--prod`) or `<jimcast-core>/.jimcast.dev` (`--dev`); `--no-build`, `--debug`, `--all`, `--community`, `--internal` exist (widget-api.md, Install).
+5. Add an alias under `widgets` in `~/.jimcast/config.json` (`"<alias>": { "use": "<plugin id>" }`), place it in a section of `config_section.json`, fully quit and relaunch jimcast-core.
 
 ## Mental model
 
-- **Stateless render.** `render(ctx)` runs every time core asks; it rebuilds the whole
-  `WidgetContent` tree from state it reads (files under `~/.jimcast/ext-<name>/`). Never keep state in memory.
-- **Actions are closures.** `action: { run: async () => { await ctx.exec(script) }, then: "refresh" }`.
-  `then` is `"refresh"` (re-render), `"dismiss"` (close the bar) or `"refresh|dismiss"`.
-- **Shell is the engine.** macOS shell scripts do the work (`pbcopy`, `osascript`, `open`, `sips`, `stat -f%z`).
-  Quote EVERY interpolated value with `shq()`.
-- **CLI and keys reuse actions** via `ctx.dispatch(cliItem(...))`, so a CLI call re-renders like a click.
+- **Stateless render.** `render(ctx)` rebuilds the whole `WidgetContent` tree every time from state it reads: files via `pluginDataFile()`, or `ctx.storage` for pure UI state. Never keep state in memory.
+- **Actions are closures.** `action: { run: async () => { await ctx.exec(script) }, then: "refresh" }`. `run` must return `Promise<void>`. `then`: `"refresh"`, `"dismiss"`, `"refresh|dismiss"`.
+- **Shell is the engine** (`pbcopy`, `osascript`, `open`, `sips`, `stat -f%z`, `grep`, `sed`, `awk`). Quote EVERY interpolated value with `shq()`.
+- **CLI and keys reuse actions** through `ctx.dispatch(syntheticItem)`, so a CLI call or key press re-renders exactly like a click.
+- **Time is a timestamp**, never a tick counter: store an end/start epoch, compute `remaining = end - now` in render; add `repeat` for live updates.
+
+## Project layout
+
+`package.json`, `tsconfig.json`, `tsdown.config.ts`, `README.md`, and
+`src/index.ts` (createWidget + definePlugin + bootstrapPlugin), `src/shell.ts` (scripts, state read), `src/render.ts` (view, `act`, `cliItem`, `OWNS`), `src/commands.ts` (CLI + keys). Add `src/catalog.ts` / `src/data.ts` for static data and a `config/` folder for default user config files (`jimcast.config` in `package.json`). A small plugin may live entirely in `src/index.ts`; split once it passes ~300 lines. Canonical config files are in `widget-api.md`.
 
 ## Hard rules (each one is a bug someone hit)
 
-1. Widget id is `"<package.json name>.<suffix>"` and the suffix must be listed in
-   `package.json` → `jimcast.widgets[].id`. Core routes on the text before the first `.`.
-2. Package folder name in `~/.jimcast/plugins/` must equal the package `name`.
-3. Item ids: unique per widget, stable across renders, and start with the plugin's own prefix
-   (`ext…`). Core's built-ins own `fm`, `cp`, `em`, `cal-`, `pomodoro`; reusing them makes core grab your rows.
-4. CLI spec id must not be a core name (`finder`, `colors`, `emoji`, `calendar`, `pomodoro`). Use `<plugin id>`.
-5. Bundle the SDK: `tsdown.config.ts` has `noExternal: [/^@jimcast\//]` (core ships only `dist/` + `package.json`).
-6. State files go in `~/.jimcast/ext-<name>/`, never in a directory core or another plugin uses.
-7. Colors: read `ctx.host.theme.colors` with a fallback for every key. No hard-coded palette.
-8. Timers: set `repeat` in BOTH `package.json` `jimcast.widgets[]` and `createWidget({ repeat })`.
-   Core uses the manifest value first, then the render-time one (needs `docs/core-changes.md`).
-   If they differ, the manifest wins, and `enable: false` there turns polling off.
-9. Never `rm` user files. Move to Trash (see `plugins/finder` if present, or `references/shell-patterns.md`).
+1. The plugin id is `package.json` `name` (reverse-DNS, `com.jimcast.plugins.<name>`). It is also the id of the main widget: **omit `id` in `createWidget`**; omit `name` in `definePlugin`. An extra widget uses a dotless local id (`id: "rows"` → `<plugin id>.rows`).
+2. The install folder name in `~/.jimcast/plugins/` equals the package `name`.
+3. Item ids: unique per widget (and per group section), stable across renders, all starting with the `owns` prefix (`ext…`). Core's built-ins own `fm`, `cp`, `em`, `cal-`, `pomodoro`.
+4. CLI / keys / nav spec `id` is optional and defaults to the full widget id (the plugin id for the main widget): omit it. `owns` is required.
+5. Bundle the SDK (`tsdown` `deps: { alwaysBundle: [/^@jimcast\//] }`): core ships only `dist/` + `package.json`.
+6. Plugin data only via `pluginDataFile(name)` / `pluginDataDir()` (→ `~/.jimcast/plugin-data/<plugin id>/`) or `ctx.storage`. Never write `~/.jimcast`, `$HOME`, `/tmp` or `ext-` paths in plugin code.
+7. Colours: `ctx.host.theme.colors` with a fallback for every key, or preset names.
+8. `repeat` for anything that changes by itself; core needs its repeat support (see core-quirks).
+9. Capabilities in `package.json`: `shell` (any `ctx.exec`), `widget-cli`, `widget-keys`. `core_commands` allow-lists `ctx.runCoreCommand`.
+10. `ctx.keyLabels()` is async. Widget keys work only while the widget is the open expandable.
+11. Never `rm` user files: move to Trash. Destructive CLI verbs need `--yes`.
+12. stdout is the RPC channel: never `console.log`; use `console.error`.
+13. Every RPC (including `ctx.exec`) times out after 30 s: run long jobs in the background.
+14. New CLI commands / keys need a full quit and relaunch of core (specs are read once per plugin start).
+15. The CLI is addressed by the plugin id or by a catalog alias from `config.json` (`jimcast widget command <plugin id | alias> <command>`). There is no separate per-plugin CLI name: do not invent `x<name>` ids.
 
 ## Where to look
 
 | Need | Read |
 |---|---|
-| Every field of `createWidget`, `ctx`, items, sections | `references/widget-api.md` |
-| Which `content.type` to use for what | `references/content-types.md` |
+| `createWidget`, `ctx`, items, actions, manifest, project files | `references/widget-api.md` |
+| Which `content.type`, what each renders, which fields it reads | `references/content-types.md` |
+| Copy-paste recipes and picker patterns | `references/widget-examples.md` |
 | State files, quoting, background jobs, macOS commands | `references/shell-patterns.md` |
 | CLI commands and keyboard actions | `references/cli-and-keys.md` |
-| Things core does that surprise you | `references/core-quirks.md` |
-| Moving a built-in descriptor out of core | `references/porting-from-core.md` |
+| Storage, staged edits, split panes, core commands, nav, search | `references/advanced-patterns.md` |
+| Things that surprise you | `references/core-quirks.md` |
+| Moving a built-in core widget into a plugin | `references/porting-from-core.md` |
 | Pre-flight checklist | `references/checklist.md` |
+| Prompt template for a new plugin | `references/new-plugin-prompt.md` |
 
 ## Output format when asked to build a plugin
 
-Produce the whole folder (`package.json`, `tsconfig.json`, `tsdown.config.ts`, `README.md`,
-`src/{index,render,shell,commands}.ts`), then give the user: the install command, the
-`config_section.json` panel entry, and the CLI usage. State anything unverified.
+Produce the whole folder (`package.json`, `tsconfig.json`, `tsdown.config.ts`, `README.md`, `src/*.ts`), then give: the install command, the config alias + section entry, CLI usage, and anything unverified.
 
 ## Verify against the SDK
 
-Types are the source of truth: `jimcast-sdk/packages/sdk/src/{widget,ui,context,specs}.ts`.
-If a field in these docs is rejected by the typechecker, trust the typechecker and fix the doc.
+Types are the source of truth: `jimcast-sdk/packages/sdk/src/*.ts` and `jimcast-sdk/packages/protocol/src/widgetContent.ts`. If the typechecker rejects something written here, trust the typechecker.

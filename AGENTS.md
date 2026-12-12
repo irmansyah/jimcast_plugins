@@ -13,11 +13,11 @@ References in `skills/jimcast-plugin/references/` (widget API, content types, sh
 plugins/<name>/        real plugins (package name: jim-<name>)
   src/index.ts           createWidget + definePlugin + bootstrapPlugin
   src/render.ts          the view (WidgetContent tree)
-  src/shell.ts           shell scripts + state reads (~/.jimcast/ext-<name>/)
+  src/shell.ts           shell scripts + state reads (pluginDataFile() -> ~/.jimcast/plugin-data/<plugin id>/)
   src/commands.ts        CLI commands (+ key actions)
-examples/hello           1 file, 1 button
-examples/counter         state file + buttons + CLI (same as templates/plugin)
-templates/plugin         scaffold source, tokens __NAME__ / __SHORT__
+plugins/widget-gallery    complete plugin to copy: tabs, tiles, timer, layout, CLI, keys
+skills/jimcast-plugin/references/   API, content types, recipes, quirks, checklist
+(jimcast-sdk) templates/plugin_starter   scaffold source (tokens __NAME__ / __SHORT__)
 scripts/                 new-plugin.sh, install.sh, install-all.sh, import-plugin.sh
 docs/                    getting-started, architecture, plugin-catalog, core-changes
 skills/jimcast-plugin/   the AI skill
@@ -40,7 +40,7 @@ pnpm build                            # all plugins -> plugins/*/dist/index.mjs
 
 - One folder = one plugin. Keep plugins self-contained; no cross-plugin imports.
 - Item ids start with `ext…`; CLI spec ids start with `x`. Never reuse core's names.
-- State only in `~/.jimcast/ext-<name>/`. Shell values go through `shq()`.
+- State only via `pluginDataFile()` / `pluginDataDir()` (~/.jimcast/plugin-data/<plugin id>/) or `ctx.storage`. Shell values go through `shq()`.
 - Colors from `ctx.host.theme.colors` with fallbacks.
 - Every plugin README has: install, panel entry JSON, CLI examples.
 - Adding a plugin = new folder + a row in `README.md` and `docs/plugin-catalog.md`.

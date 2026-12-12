@@ -4,20 +4,26 @@ The plugin id is the `package.json` `name`, the install folder under `~/.jimcast
 
 | Plugin | Folder | Plugin id | State | Refresh |
 |---|---|---|---|---|
-| pomodoro | `plugins/jim-pomodoro` | `com.jimcast.plugins.pomodoro` | `plugin-data/<plugin id>/state` (+ `state.pid`) | 1 s |
-| aiagents | `plugins/jim-aiagents` | `com.jimcast.plugins.aiagents` | `plugin-data/<plugin id>/` (`tab`, `feed.json`) | 3 s |
-| finder | `plugins/jim-finder` | `com.jimcast.plugins.finder` | SDK storage (`~/.jimcast/system/storage/<plugin id>.json`) | none |
-| calendar | `plugins/jim-calendar` | `com.jimcast.plugins.calendar` | `plugin-data/<plugin id>/` | 60 s |
-| color picker | `plugins/jim-colorpicker` | `com.jimcast.plugins.colorpicker` | `plugin-data/<plugin id>/` | none |
-| emoji picker | `plugins/jim-emojipicker` | `com.jimcast.plugins.emojipicker` | `plugin-data/<plugin id>/` | none |
-| restapi | `plugins/jim-restapi` | `com.jimcast.plugins.restapi` | SDK storage | none |
-| hello (example) | `examples/hello` | `com.jimcast.examples.hello` | none | none |
-| counter (example) | `examples/counter` | `com.jimcast.examples.counter` | `plugin-data/<plugin id>/` | none |
+| pomodoro | `plugins/pomodoro` | `com.jimcast.plugins.pomodoro` | `plugin-data/<plugin id>/state` (+ `state.pid`) | 1 s |
+| aiagents | `plugins/aiagents` | `com.jimcast.plugins.aiagents` | `plugin-data/<plugin id>/` (`tab`, `feed.json`) | 3 s |
+| finder | `plugins/finder` | `com.jimcast.plugins.finder` | SDK storage (`~/.jimcast/system/storage/<plugin id>.json`) | none |
+| calendar | `plugins/calendar` | `com.jimcast.plugins.calendar` | `plugin-data/<plugin id>/` | 60 s |
+| color picker | `plugins/color-picker` | `com.jimcast.plugins.color-picker` | `plugin-data/<plugin id>/` | none |
+| emoji picker | `plugins/emoji-picker` | `com.jimcast.plugins.emoji-picker` | `plugin-data/<plugin id>/` | none |
+| restapi | `plugins/restapi` | `com.jimcast.plugins.restapi` | `plugin-data/<plugin id>/` (+ seeded `config/`) | none |
+| notes | `plugins/notes` | `com.jimcast.plugins.notes` | `plugin-data/<plugin id>/` (`config.json`, `tab`, `sub`) | 30 s |
+| widget-gallery | `plugins/widget-gallery` | `com.jimcast.plugins.widget-gallery` | `plugin-data/<plugin id>/` | 1 s |
+| calculator | `plugins/calculator` | `com.jimcast.plugins.calculator` | none | none |
+| clipboard-history | `plugins/clipboard-history` | `com.jimcast.plugins.clipboard-history` | `plugin-data/<plugin id>/` | 2 s |
+| git-branches | `plugins/git-branches` | `com.jimcast.plugins.git-branches` | `plugin-data/<plugin id>/` | none |
+| git-log | `plugins/git-log` | `com.jimcast.plugins.git-log` | none | none |
+| jtop | `plugins/jtop` | `com.jimcast.plugins.jtop` | `plugin-data/<plugin id>/` (`net`, `sort`, `sel`, `cpu`) | 2 s |
+| team-presence | `plugins/team-presence` | `com.jimcast.plugins.team-presence` | `plugin-data/<plugin id>/` | 30 s |
 
 ## Install
 
 ```bash
-./scripts/install.sh jim-pomodoro      # one plugin (folder name)
+./scripts/install.sh pomodoro      # one plugin (folder name)
 ./scripts/install.sh --all             # everything under plugins/
 ```
 

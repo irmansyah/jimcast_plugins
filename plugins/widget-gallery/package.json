@@ -1,0 +1,28 @@
+{
+  "name": "com.jimcast.plugins.widget-gallery",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Widget gallery: every common widget pattern in one plugin, with CLI and keys.",
+  "type": "module",
+  "main": "dist/index.mjs",
+  "scripts": {
+    "build": "tsdown",
+    "dev": "tsdown --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "jimcast": {
+    "capabilities": [
+      "shell",
+      "widget-cli",
+      "widget-keys"
+    ]
+  },
+  "devDependencies": {
+    "@jimcast/protocol": "link:../../../jimcast-sdk/packages/protocol",
+    "@jimcast/sdk": "link:../../../jimcast-sdk/packages/sdk",
+    "@types/node": "^22.0.0",
+    "tsdown": ">=0.15.0",
+    "typescript": "^5.6.0"
+  },
+  "license": "MIT"
+}

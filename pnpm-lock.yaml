@@ -252,7 +252,7 @@ importers:
         specifier: ^5.6.0
         version: 5.9.3
 
-  plugins/settings:
+  plugins/team-presence:
     devDependencies:
       '@jimcast/protocol':
         specifier: link:../../../jimcast-sdk/packages/protocol
@@ -270,7 +270,7 @@ importers:
         specifier: ^5.6.0
         version: 5.9.3
 
-  plugins/team-presence:
+  plugins/widget-gallery:
     devDependencies:
       '@jimcast/protocol':
         specifier: link:../../../jimcast-sdk/packages/protocol

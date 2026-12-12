@@ -17,7 +17,7 @@ click / Enter on a row        ── invokeWidgetAction(fnId) ─▶ runs your c
 - **Widget**: `createWidget({ id, section, render, cli?, keys? })`. Pure view over state.
 - **Item**: a row/tile/button. `id`, `attribute` (labels, colors), `style`, `action`.
 - **Action**: `{ run, then }`. `run` is a closure in your process; `then` tells core what to do next.
-- **State**: files in `~/.jimcast/ext-<name>/`. Re-read each render, so the CLI, keys, clicks and
+- **State**: files in `~/.jimcast/plugin-data/<plugin id>/` (via `pluginDataFile()`), or `ctx.storage` for UI state. Re-read each render, so the CLI, keys, clicks and
   hand-edits all see the same truth.
 - **CLI / keys**: specs attached to the widget; both go through `ctx.dispatch` so they behave like a click.
 
