@@ -28,7 +28,7 @@ The plugin id is the `name` in `package.json`. The alias that gets added is:
 ```
 
 The alias only declares the widget. To show it, place `restapi` in a
-section of your layout (`config_section.json`).
+section of your layout (`profiles.json`).
 
 Plugin processes outlive reloads, so if you reinstall over a running copy,
 fully quit and relaunch jimcast-core.

@@ -5,7 +5,7 @@
 ## Loading and routing
 
 1. **`repeat` has two sources, manifest first.** `package.json` `jimcast.widgets[].repeat` wins (even `enable:false`); otherwise core uses the `repeat` from `createWidget`, learned from the first render. Both need core's repeat patches (`docs/core-changes.md`); without them a widget renders once and updates on actions only.
-2. **`jimcast.widgets[]`** gives `show_in`, `searchable`, `repeat`. Each entry's `id` is REQUIRED (the suffix after `<plugin id>.`): a missing `id` makes the manifest fail to parse. The main widget is never listed. Undeclared widgets render only where `config_section.json` places them, in default mode.
+2. **`jimcast.widgets[]`** gives `show_in`, `searchable`, `repeat`. Each entry's `id` is REQUIRED (the suffix after `<plugin id>.`): a missing `id` makes the manifest fail to parse. The main widget is never listed. Undeclared widgets render only where `profiles.json` places them, in default mode.
 3. **Id prefixes are global.** Core routes keys, CLI and live-select by item-id prefix. Core's built-ins own `fm`, `cp`, `em`, `cal-`, `pomodoro`; reuse them and core handles your rows. Use `ext…`.
 4. **Spec ids default to the FULL widget id** (`cli.id ?? widgetId`; the plugin id for the main widget), not the last segment. Duplicate spec ids / command ids are logged to stderr. `owns` is required and must be specific.
 5. **Core copies only `dist/` and `package.json`.** No `node_modules` at runtime: bundle the SDK.

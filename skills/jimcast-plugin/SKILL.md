@@ -14,7 +14,7 @@ Users interact by keyboard, mouse and CLI. The plugin never draws: it returns a 
 2. Edit `src/render.ts` (the view), `src/shell.ts` (state + scripts), `src/commands.ts` (CLI + keys), `src/index.ts` (wiring).
 3. `pnpm install && pnpm typecheck && pnpm build`.
 4. `./scripts/install.sh <name>` builds and copies `dist/` + `package.json` to `<home>/plugins/<package name>/` and seeds `config/` into `<home>/plugin-data/<package name>/config/` (never overwriting). `<home>` is `~/.jimcast` (default, `--prod`) or `<jimcast-core>/.jimcast.dev` (`--dev`); `--no-build`, `--debug`, `--all`, `--community`, `--internal` exist (widget-api.md, Install).
-5. Add an alias under `widgets` in `~/.jimcast/config.json` (`"<alias>": { "use": "<plugin id>" }`), place it in a section of `config_section.json`, fully quit and relaunch jimcast-core.
+5. Add an alias under `widgets` in `~/.jimcast/config.json` (`"<alias>": { "use": "<plugin id>" }`), place it in a section of `profiles.json`, fully quit and relaunch jimcast-core.
 
 ## Mental model
 

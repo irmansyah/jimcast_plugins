@@ -425,7 +425,7 @@ function buildContent(ctx: ExecutionContext, st: State): WidgetContent {
       id: `${OWNS}:${r.req_tag}`,
       // NOTE: `style` on WidgetItem is a guess (sections accept it, see `panel`).
       // If the SDK names it differently, adjust here.
-      style: { background: c.bg1, borderRadius: 6, padding: 4, margin: 4 },
+      style: { background: c.bg1, borderRadius: 6, padding: 4 },
       attribute: {
         label1: middle(r.req_title ?? r.req_tag, TITLE_MAX),
         color1: r.req_tag === st.selected ? c.yellow : c.fg,

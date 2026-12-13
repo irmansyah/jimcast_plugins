@@ -29,9 +29,8 @@ how to write new plugins correctly on the first try.
 ## Install in 30 seconds
 
 ```bash
-git clone https://github.com/<your-org>/jimcast-sdk.git       # sibling checkout, until the SDK is on npm
-git clone https://github.com/<your-org>/jimcast-plugins.git
-cd jimcast-plugins
+git clone https://github.com/irmansyah/jimcast_plugins.git
+cd jimcast_plugins
 chmod +x scripts/*.sh                  # only needed if your unzip dropped the exec bits
 pnpm install
 ./scripts/install.sh pomodoro          # folder name under plugins/; or: ./scripts/install.sh --all
@@ -45,10 +44,10 @@ Fully quit and relaunch jimcast-core, then give the plugin an alias in `config.j
 }
 ```
 
-and add it as a panel in `config_section.json`:
+and put the alias in a `section_slot` of `profiles.json`:
 
 ```json
-{ "id": "pomodoro", "label": "Pomodoro", "kind": "external-component" }
+"below-input": ["pomodoro"]
 ```
 
 Drive it from the terminal with the alias (or the full plugin id):
@@ -71,7 +70,7 @@ This repo ships a skill at [`skills/jimcast-plugin`](skills/jimcast-plugin/SKILL
 ./scripts/build-llm-bundle.sh llm-bundle.md       # one file to paste into any chat LLM
 ```
 
-Other agents (Cursor, Codex, Copilot…): point them at [`AGENTS.md`](AGENTS.md) or [`llms.txt`](llms.txt). Then ask, using the
+Other agents (Cursor, Codex, Copilot…): point them at [`AGENTS.md`](AGENTS.md). Then ask, using the
 template in [`references/new-plugin-prompt.md`](skills/jimcast-plugin/references/new-plugin-prompt.md):
 
 > Make a jimcast plugin called `docker` that lists running containers, with a button to stop each one
@@ -82,7 +81,8 @@ The skill gives the agent the mental model, the sharp edges we already hit, and 
 ## Write your own by hand
 
 ```bash
-./scripts/new-plugin.sh my-timer     # scaffolds a folder under plugins/
+bash scripts/new-plugin.sh my-timer   # scaffolds a folder under plugins/
+pnpm install
 ./scripts/install.sh my-timer
 ```
 

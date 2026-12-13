@@ -31,7 +31,7 @@ This builds the plugin and copies `dist/` and `package.json` to `~/.jimcast/plug
 
 ## Config
 
-Place a plugin with a catalog alias in `config.json`, then use the alias in `config_section.json` or on the CLI:
+Place a plugin with a catalog alias in `config.json`, then use the alias in `profiles.json` or on the CLI:
 
 ```json
 "widgets": {

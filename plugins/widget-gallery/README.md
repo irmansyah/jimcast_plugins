@@ -17,7 +17,7 @@ Patterns shown: tabs from a state file; counter; toggle `control`; click ≠ Ent
 ./scripts/install.sh widget-gallery            # add --dev to install into the dev app home
 ```
 
-Add the alias to `~/.jimcast/config.json`, place it in a section of `config_section.json`, then fully quit and relaunch jimcast-core:
+Add the alias to `~/.jimcast/config.json`, place it in a section of `profiles.json`, then fully quit and relaunch jimcast-core:
 
 ```json
 "widgets": { "widget-gallery": { "use": "com.jimcast.plugins.widget-gallery" } }
