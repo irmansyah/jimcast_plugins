@@ -220,6 +220,24 @@ importers:
         specifier: ^5.6.0
         version: 5.9.3
 
+  plugins/plugin-creator:
+    devDependencies:
+      '@jimcast/protocol':
+        specifier: file:../../vendor/jimcast-protocol-0.1.0.tgz
+        version: file:vendor/jimcast-protocol-0.1.0.tgz
+      '@jimcast/sdk':
+        specifier: file:../../vendor/jimcast-sdk-0.1.0.tgz
+        version: file:vendor/jimcast-sdk-0.1.0.tgz
+      '@types/node':
+        specifier: ^22.0.0
+        version: 22.20.7
+      tsdown:
+        specifier: '>=0.15.0'
+        version: 0.23.7(typescript@5.9.3)
+      typescript:
+        specifier: ^5.6.0
+        version: 5.9.3
+
   plugins/pomodoro:
     devDependencies:
       '@jimcast/protocol':

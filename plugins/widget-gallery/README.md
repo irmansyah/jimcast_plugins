@@ -28,11 +28,11 @@ Add the alias to `~/.jimcast/config.json`, place it in a section of `profiles.js
 ## CLI
 
 ```bash
-jimcast widget commands com.jimcast.plugins.widget-gallery
-jimcast widget command com.jimcast.plugins.widget-gallery status --json
-jimcast widget command com.jimcast.plugins.widget-gallery tab tiles
-jimcast widget command com.jimcast.plugins.widget-gallery save '#ff8800' '#00aaff'
-jimcast widget command com.jimcast.plugins.widget-gallery reset --yes
+jimcast panel commands com.jimcast.plugins.widget-gallery
+jimcast panel command com.jimcast.plugins.widget-gallery status --json
+jimcast panel command com.jimcast.plugins.widget-gallery tab tiles
+jimcast panel command com.jimcast.plugins.widget-gallery save '#ff8800' '#00aaff'
+jimcast panel command com.jimcast.plugins.widget-gallery reset --yes
 ```
 
 ## Keys

@@ -69,12 +69,12 @@ Default keys are defined in `src/commands.ts`. Remap them per widget in
 ## CLI
 
 ```bash
-jimcast widget commands com.jimcast.plugins.pomodoro
-jimcast widget command com.jimcast.plugins.pomodoro toggle     # start / pause / resume / next phase
-jimcast widget command com.jimcast.plugins.pomodoro skip
-jimcast widget command com.jimcast.plugins.pomodoro break
-jimcast widget command com.jimcast.plugins.pomodoro reset
-jimcast widget command com.jimcast.plugins.pomodoro status
+jimcast panel commands com.jimcast.plugins.pomodoro
+jimcast panel command com.jimcast.plugins.pomodoro toggle     # start / pause / resume / next phase
+jimcast panel command com.jimcast.plugins.pomodoro skip
+jimcast panel command com.jimcast.plugins.pomodoro break
+jimcast panel command com.jimcast.plugins.pomodoro reset
+jimcast panel command com.jimcast.plugins.pomodoro status
 ```
 
 ## Notes

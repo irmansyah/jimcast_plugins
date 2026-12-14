@@ -40,8 +40,8 @@ UI
 - [ ] destructive actions confirm (`--yes`); deletes go to Trash / a trash folder
 
 Delivery
-- [ ] CLI: `status` (`--json`) + verbs; argument validation throws clear errors; `jimcast widget commands <plugin id>` lists them
+- [ ] CLI: `status` (`--json`) + verbs; argument validation throws clear errors; `jimcast panel commands <plugin id>` lists them
 - [ ] `await ctx.keyLabels(…)` with fallbacks if hints are shown
 - [ ] README: build/install, config alias + section entry, CLI examples, "Differences" if it is a port
 - [ ] row added to root `README.md` and `docs/plugin-catalog.md`
-- [ ] `jimcast widget list` shows only full ids; core fully relaunched after changing commands/keys
+- [ ] `jimcast panel list` shows only full ids; core fully relaunched after changing commands/keys

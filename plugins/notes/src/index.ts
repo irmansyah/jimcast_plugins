@@ -33,7 +33,7 @@
 //
 // macOS: uses `open` and `pbpaste`.
 //
-// CLI: `jimcast widget command <alias> <setup|status|check|new|capture|move>`
+// CLI: `jimcast panel command <alias> <setup|status|check|new|capture|move>`
 //
 // Design: every note row is its own card (bg1 background, rounded, padded) with
 // a gap between cards, titles stay on one line (middle truncation) and every

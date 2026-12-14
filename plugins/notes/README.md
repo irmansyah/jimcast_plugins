@@ -94,12 +94,12 @@ The inbox tab is the target of CLIP and `capture`: the tab with key `inbox`, or 
 ## CLI
 
 ```sh
-jimcast widget command note setup
-jimcast widget command note status [--json]
-jimcast widget command note check
-jimcast widget command note new notes book "My title" [--open]
-jimcast widget command note capture "text, the first line names the note"
-jimcast widget command note move milk notes book     # part of file name, tab, [sub]
+jimcast panel command note setup
+jimcast panel command note status [--json]
+jimcast panel command note check
+jimcast panel command note new notes book "My title" [--open]
+jimcast panel command note capture "text, the first line names the note"
+jimcast panel command note move milk notes book     # part of file name, tab, [sub]
 ```
 
 ## Differences from the built-in

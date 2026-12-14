@@ -70,7 +70,7 @@ and relaunch jimcast-core.
 ## Config
 
 `~/.jimcast/plugin-data/<plugin id>/config.json` is created with defaults on first run. Edit it by hand, or use
-`jimcast widget command clip config set <key> <value>`.
+`jimcast panel command clip config set <key> <value>`.
 
 | Key | Default | Meaning |
 |---|---|---|
@@ -89,14 +89,14 @@ Example: `config set ignore_patterns '["^[A-Za-z0-9+/=_-]{32,}$", "password"]'`
 ## CLI
 
 ```sh
-jimcast widget command clip list
-jimcast widget command clip show 2          # entry number or id prefix
-jimcast widget command clip copy 2
-jimcast widget command clip pin 2           # toggles
-jimcast widget command clip delete 2
-jimcast widget command clip clear [--all]   # --all also removes pinned entries
-jimcast widget command clip capture
-jimcast widget command clip config [get <key> | set <key> <value> | reset]
+jimcast panel command clip list
+jimcast panel command clip show 2          # entry number or id prefix
+jimcast panel command clip copy 2
+jimcast panel command clip pin 2           # toggles
+jimcast panel command clip delete 2
+jimcast panel command clip clear [--all]   # --all also removes pinned entries
+jimcast panel command clip capture
+jimcast panel command clip config [get <key> | set <key> <value> | reset]
 ```
 
 ## Storage

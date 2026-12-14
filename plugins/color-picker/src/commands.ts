@@ -1,6 +1,6 @@
 // [plugin] jim-colorpicker/src/commands.ts
 //
-// CLI: `jimcast widget command com.jimcast.plugins.colorpicker <status|list|use|new|delete|add|remove>`
+// CLI: `jimcast panel command com.jimcast.plugins.colorpicker <status|list|use|new|delete|add|remove>`
 // Port of core's COLOR_COMMANDS. Everything goes through ctx.dispatch, so the
 // picker re-renders exactly as if a tile or button had been selected.
 

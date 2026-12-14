@@ -11,7 +11,7 @@ import {
   TOGGLE_HIDDEN_CMD, TOGGLE_SORT_CMD, TOGGLE_PICKER_CMD, yankCmd, pasteCmd, openCmd, revealCmd,
 } from "./shell.js";
 
-// ═══ CLI: `jimcast widget command <widget> <command> [args...]` ═════════════
+// ═══ CLI: `jimcast panel command <widget> <command> [args...]` ═════════════
 // <widget> is the widget's catalog alias or its full id
 // ("com.jimcast.plugins.finder"); core accepts nothing else.
 

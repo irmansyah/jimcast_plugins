@@ -45,7 +45,7 @@ Users interact by keyboard, mouse and CLI. The plugin never draws: it returns a 
 12. stdout is the RPC channel: never `console.log`; use `console.error`.
 13. Every RPC (including `ctx.exec`) times out after 30 s: run long jobs in the background.
 14. New CLI commands / keys need a full quit and relaunch of core (specs are read once per plugin start).
-15. The CLI is addressed by the plugin id or by a catalog alias from `config.json` (`jimcast widget command <plugin id | alias> <command>`). There is no separate per-plugin CLI name: do not invent `x<name>` ids.
+15. The CLI is addressed by the plugin id or by a catalog alias from `config.json` (`jimcast panel command <plugin id | alias> <command>`). There is no separate per-plugin CLI name: do not invent `x<name>` ids.
 
 ## Where to look
 

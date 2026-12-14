@@ -25,7 +25,7 @@ Do the same mechanical steps every time:
 - **Plugin data only in `pluginDataDir()`.** No `~/.jimcast/...`, `$HOME`, `homedir()`, `/tmp`, `ext-` paths in plugin code.
 - **User-chosen paths** (files the user browses or opens) are not plugin data (`data-path-ok` comment).
 - **State migration:** copy old state once, e.g. `cp -R ~/.jimcast/<old dir>/. ~/.jimcast/plugin-data/<plugin id>/`.
-- **Stale ids:** after conversion `jimcast widget list` must show only full ids.
+- **Stale ids:** after conversion `jimcast panel list` must show only full ids.
 - Port the data, not the React: core renders plugin content with the same components as its own widgets, so read content-types.md first (list `image` is an `<img src>`, progress parses `labelRight`, tiles do not filter on search).
 
 ## Files

@@ -48,14 +48,14 @@ and relaunch jimcast-core.
 
 ## CLI
 ```
-jimcast widget command com.jimcast.plugins.finder status [--json]
-jimcast widget command com.jimcast.plugins.finder select ~/Documents
-jimcast widget command com.jimcast.plugins.finder enter | up
-jimcast widget command com.jimcast.plugins.finder mark a.txt b.txt
-jimcast widget command com.jimcast.plugins.finder select-all
-jimcast widget command com.jimcast.plugins.finder zip
-jimcast widget command com.jimcast.plugins.finder trash --yes
-jimcast widget command com.jimcast.plugins.finder open ~/Pictures
+jimcast panel command com.jimcast.plugins.finder status [--json]
+jimcast panel command com.jimcast.plugins.finder select ~/Documents
+jimcast panel command com.jimcast.plugins.finder enter | up
+jimcast panel command com.jimcast.plugins.finder mark a.txt b.txt
+jimcast panel command com.jimcast.plugins.finder select-all
+jimcast panel command com.jimcast.plugins.finder zip
+jimcast panel command com.jimcast.plugins.finder trash --yes
+jimcast panel command com.jimcast.plugins.finder open ~/Pictures
 ```
 Other commands: `path`, `marked`, `cd`, `unmark`, `toggle`, `clear`, `hidden`, `launch`, `reveal`.
 

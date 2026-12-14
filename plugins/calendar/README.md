@@ -56,11 +56,11 @@ tasks"). Past days are dropped whenever the file is saved from here.
 ## CLI
 
 ```bash
-jimcast widget command com.jimcast.plugins.calendar tasks
-jimcast widget command com.jimcast.plugins.calendar add "write the report"
-jimcast widget command com.jimcast.plugins.calendar done 1      # toggles open <-> done
-jimcast widget command com.jimcast.plugins.calendar rm 2
-jimcast widget command com.jimcast.plugins.calendar clear
+jimcast panel command com.jimcast.plugins.calendar tasks
+jimcast panel command com.jimcast.plugins.calendar add "write the report"
+jimcast panel command com.jimcast.plugins.calendar done 1      # toggles open <-> done
+jimcast panel command com.jimcast.plugins.calendar rm 2
+jimcast panel command com.jimcast.plugins.calendar clear
 ```
 
 ## Notes

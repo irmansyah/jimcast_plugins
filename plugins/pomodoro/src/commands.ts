@@ -1,6 +1,6 @@
 // [plugin] jim-pomodoro/src/commands.ts
 //
-// CLI: `jimcast widget command pomodoro <toggle|skip|break|reset|status>`
+// CLI: `jimcast panel command pomodoro <toggle|skip|break|reset|status>`
 // Port of core's POMODORO_COMMANDS. The widget re-renders every second, so
 // these just run the scripts; no dispatch is needed to see the change.
 

@@ -48,11 +48,11 @@ and relaunch jimcast-core.
 ## CLI
 
 ```bash
-jimcast widget commands com.jimcast.plugins.color-picker
-jimcast widget command com.jimcast.plugins.color-picker list
-jimcast widget command com.jimcast.plugins.color-picker use nord
-jimcast widget command com.jimcast.plugins.color-picker new "My palette"
-jimcast widget command com.jimcast.plugins.color-picker add '#ff8800' '#00aaff'
+jimcast panel commands com.jimcast.plugins.color-picker
+jimcast panel command com.jimcast.plugins.color-picker list
+jimcast panel command com.jimcast.plugins.color-picker use nord
+jimcast panel command com.jimcast.plugins.color-picker new "My palette"
+jimcast panel command com.jimcast.plugins.color-picker add '#ff8800' '#00aaff'
 ```
 
 ## Differences from the built-in picker

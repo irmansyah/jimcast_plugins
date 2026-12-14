@@ -1,6 +1,6 @@
 // [plugin] jim-emoji-picker/src/commands.ts
 //
-// CLI: `jimcast widget command com.jimcast.plugins.emoji <list|use|search|copy>`
+// CLI: `jimcast panel command com.jimcast.plugins.emoji <list|use|search|copy>`
 // Port of core's EMOJI_COMMANDS. Everything goes through ctx.dispatch, so the
 // picker re-renders exactly as if a tile or tab had been selected.
 

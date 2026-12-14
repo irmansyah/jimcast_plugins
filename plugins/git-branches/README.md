@@ -44,18 +44,18 @@ and relaunch jimcast-core.
 ## CLI
 
 ```sh
-jimcast widget command git status [--json]
-jimcast widget command git repos
-jimcast widget command git add [path]
-jimcast widget command git remove [name|number|path]
-jimcast widget command git scan
-jimcast widget command git use <name|number>
-jimcast widget command git branches [--remote]
-jimcast widget command git checkout <branch>
-jimcast widget command git fetch
-jimcast widget command git pull
-jimcast widget command git delete <branch> [--force] [--yes|--cancel]
-jimcast widget command git prune [--yes|--cancel]
+jimcast panel command git status [--json]
+jimcast panel command git repos
+jimcast panel command git add [path]
+jimcast panel command git remove [name|number|path]
+jimcast panel command git scan
+jimcast panel command git use <name|number>
+jimcast panel command git branches [--remote]
+jimcast panel command git checkout <branch>
+jimcast panel command git fetch
+jimcast panel command git pull
+jimcast panel command git delete <branch> [--force] [--yes|--cancel]
+jimcast panel command git prune [--yes|--cancel]
 ```
 
 ## Keys

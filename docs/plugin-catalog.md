@@ -40,7 +40,7 @@ Place a plugin with a catalog alias in `config.json`, then use the alias in `pro
 ```
 
 ```bash
-jimcast widget command pomodoro toggle
+jimcast panel command pomodoro toggle
 ```
 
 ## Adding a plugin from another folder

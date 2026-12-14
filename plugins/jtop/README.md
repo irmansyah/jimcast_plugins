@@ -55,9 +55,9 @@ and relaunch jimcast-core.
 ## CLI
 
 ```sh
-jimcast widget command jtop status   # CPU 23% · MEM 9.1 GB/16 GB (57%) · DISK 46% · ↓ 1.2 MB/s ↑ 0 B/s
-jimcast widget command jtop top      # top processes as text
-jimcast widget command jtop sort     # toggle cpu <-> mem
+jimcast panel command jtop status   # CPU 23% · MEM 9.1 GB/16 GB (57%) · DISK 46% · ↓ 1.2 MB/s ↑ 0 B/s
+jimcast panel command jtop top      # top processes as text
+jimcast panel command jtop sort     # toggle cpu <-> mem
 ```
 
 ## Keys

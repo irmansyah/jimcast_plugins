@@ -30,7 +30,7 @@
 //   sel  -> pid of the selected process
 //   cpu  -> last "Processes: ..." and "CPU usage: ..." lines from top
 //
-// CLI: `jimcast widget command jtop <status|top|sort>`
+// CLI: `jimcast panel command jtop <status|top|sort>`
 
 import {
   createWidget,

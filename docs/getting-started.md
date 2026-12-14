@@ -36,8 +36,8 @@ Edit loop: `pnpm --filter com.jimcast.plugins.my-timer dev` (rebuilds on save), 
 ## 3. Drive it from the terminal
 
 ```bash
-jimcast widget commands com.jimcast.plugins.my-timer
-jimcast widget command com.jimcast.plugins.my-timer inc
+jimcast panel commands com.jimcast.plugins.my-timer
+jimcast panel command com.jimcast.plugins.my-timer inc
 ```
 
 ## Debugging

@@ -1,6 +1,6 @@
 // [plugin] jim-calendar/src/commands.ts
 //
-// CLI: `jimcast widget command calendar <tasks|add|done|rm|clear>`
+// CLI: `jimcast panel command calendar <tasks|add|done|rm|clear>`
 // Port of core's CALENDAR_COMMANDS. Each change goes through ctx.dispatch, so
 // the calendar re-renders exactly as if a task had been edited in the UI.
 

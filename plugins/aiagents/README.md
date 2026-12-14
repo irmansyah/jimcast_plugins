@@ -62,9 +62,9 @@ The seam for other sources is `loadAgents()` in `src/data.ts`.
 ## CLI
 
 ```sh
-jimcast widget command com.jimcast.plugins.aiagents status
-jimcast widget command com.jimcast.plugins.aiagents use all
-jimcast widget command com.jimcast.plugins.aiagents use coder
+jimcast panel command com.jimcast.plugins.aiagents status
+jimcast panel command com.jimcast.plugins.aiagents use all
+jimcast panel command com.jimcast.plugins.aiagents use coder
 ```
 
 ## Differences from the built-in

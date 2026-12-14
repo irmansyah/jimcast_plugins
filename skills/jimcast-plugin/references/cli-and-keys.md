@@ -2,7 +2,7 @@
 
 ## skills/jimcast-plugin/references/cli-and-keys.md
 
-## CLI: `jimcast widget command <plugin id | alias> <command> [args]`
+## CLI: `jimcast panel command <plugin id | alias> <command> [args]`
 
 The target is the plugin id (main widget) or a catalog alias from `config.json`; there is no other CLI name.
 
@@ -29,7 +29,7 @@ const positional = (ctx: WidgetCliContext) => ctx.args.filter((a) => !a.startsWi
 - `ctx.showBar()` asks core to show the command bar after the command.
 - Read-only commands (`list`, `search`, `status`) need no `dispatch`. Mutating commands `dispatch` an item whose action has `then: "refresh"`; the call resolves after the re-render. Several mutations = several awaited dispatches.
 - `ctx.args` for a multi-word value: `positional(ctx).join(" ")`.
-- List commands: `jimcast widget commands <plugin id>`. A short name: `"<alias>": { "use": "<plugin id>" }` under `widgets` in `config.json`.
+- List commands: `jimcast panel commands <plugin id>`. A short name: `"<alias>": { "use": "<plugin id>" }` under `widgets` in `config.json`.
 - Convention: `status` (`--json` → return an object) plus verbs. Destructive verbs require `--yes`: `if (!ctx.args.includes("--yes")) throw new Error("… Re-run with --yes.")`.
 - Read state with the same `readState(ctx)` the render uses.
 - A widget that re-renders on `repeat` shows changes without `dispatch`; otherwise dispatch.

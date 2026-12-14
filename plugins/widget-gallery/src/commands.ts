@@ -1,5 +1,5 @@
 // [plugin] widget-gallery/src/commands.ts
-// CLI: `jimcast widget command com.jimcast.plugins.widget-gallery <status|tab|inc|start|save|reset>`
+// CLI: `jimcast panel command com.jimcast.plugins.widget-gallery <status|tab|inc|start|save|reset>`
 // Keys: active while the widget is the OPEN expandable (core limitation).
 // Everything that changes state goes through ctx.dispatch, so the widget re-renders as if clicked.
 

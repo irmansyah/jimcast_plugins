@@ -4,7 +4,7 @@
 2. Build it. Read `skills/jimcast-plugin/SKILL.md` first; it lists the rules that avoid most bugs.
 3. Set the `package.json` `name` to a reverse-DNS plugin id (`com.jimcast.plugins.<name>`).
 4. `pnpm install && pnpm typecheck && pnpm build && ./scripts/check-data-paths.sh`
-5. Test it for real: `./scripts/install.sh <folder name>`, fully quit and relaunch jimcast-core, click through every button and CLI command. `jimcast widget list` must show only full ids.
+5. Test it for real: `./scripts/install.sh <folder name>`, fully quit and relaunch jimcast-core, click through every button and CLI command. `jimcast panel list` must show only full ids.
 6. In your PR:
    - README of the plugin: install, catalog alias entry for `config.json`, panel entry JSON, CLI examples using the alias (+ a GIF if you can)
    - a row in the root `README.md` and `docs/plugin-catalog.md`

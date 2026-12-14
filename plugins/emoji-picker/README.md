@@ -47,11 +47,11 @@ dismisses the bar. The tab row switches category.
 ## CLI
 
 ```bash
-jimcast widget commands com.jimcast.plugins.emoji
-jimcast widget command com.jimcast.plugins.emojipicker list
-jimcast widget command com.jimcast.plugins.emojipicker use food
-jimcast widget command com.jimcast.plugins.emojipicker search heart
-jimcast widget command com.jimcast.plugins.emojipicker copy rocket
+jimcast panel commands com.jimcast.plugins.emoji
+jimcast panel command com.jimcast.plugins.emojipicker list
+jimcast panel command com.jimcast.plugins.emojipicker use food
+jimcast panel command com.jimcast.plugins.emojipicker search heart
+jimcast panel command com.jimcast.plugins.emojipicker copy rocket
 ```
 
 ## Differences from the built-in picker

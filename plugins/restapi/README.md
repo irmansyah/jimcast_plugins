@@ -61,9 +61,9 @@ Requires `curl`; `jq` for pretty-printing and for saving response variables.
 ## CLI
 
 ```sh
-jimcast widget command xrestapi list
-jimcast widget command xrestapi run <req_tag|title>
-jimcast widget command xrestapi status [--json]
+jimcast panel command xrestapi list
+jimcast panel command xrestapi run <req_tag|title>
+jimcast panel command xrestapi status [--json]
 ```
 
 ## Differences from the built-in

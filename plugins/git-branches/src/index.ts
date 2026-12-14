@@ -28,7 +28,7 @@
 //   fetch f · pull p · toggle_remote r · delete d · force_delete shift+d ·
 //   prune m · confirm_delete shift+y · cancel_delete n · next_repo ] · prev_repo [
 //
-// CLI: `jimcast widget command git <status|repos|add|remove|scan|use|branches|
+// CLI: `jimcast panel command git <status|repos|add|remove|scan|use|branches|
 //      checkout|fetch|pull|delete|prune>`   (with the "git" alias from config.json)
 
 import {
@@ -661,7 +661,7 @@ async function render(ctx: ExecutionContext): Promise<WidgetContent> {
               id: `${OWNS}-empty`,
               attribute: {
                 label1:
-                  "No repos tracked. Press Scan, or run `jimcast widget command git add <path>`.",
+                  "No repos tracked. Press Scan, or run `jimcast panel command git add <path>`.",
                 color1: c.fg4,
               },
             },
@@ -696,7 +696,7 @@ async function render(ctx: ExecutionContext): Promise<WidgetContent> {
   };
 }
 
-// ═══ CLI: `jimcast widget command git <command> [args...]` ══════════════════
+// ═══ CLI: `jimcast panel command git <command> [args...]` ══════════════════
 const positional = (ctx: WidgetCliContext) => ctx.args.filter((a) => !a.startsWith("--"));
 const hasFlag = (ctx: WidgetCliContext, f: string) => ctx.args.includes(f);
 
@@ -711,7 +711,7 @@ async function needRepo(ctx: Exec): Promise<{ st: GitState; repo: string }> {
   const repo = resolveRepo(st);
   if (!repo)
     throw new Error(
-      "no repos tracked: run `jimcast widget command git add <path>` or `... git scan`",
+      "no repos tracked: run `jimcast panel command git add <path>` or `... git scan`",
     );
   return { st, repo };
 }
@@ -730,7 +730,7 @@ function matchRepo(st: GitState, q: string): string {
     st.repos.find((r) => r === q) ??
     st.repos.find((r) => nameOf(r) === q) ??
     st.repos.find((r) => nameOf(r).startsWith(q));
-  if (!hit) throw new Error(`no such repo: ${q} (see \`jimcast widget command git repos\`)`);
+  if (!hit) throw new Error(`no such repo: ${q} (see \`jimcast panel command git repos\`)`);
   return hit;
 }
 
