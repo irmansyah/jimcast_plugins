@@ -36,6 +36,18 @@ pnpm build                            # all plugins -> plugins/*/dist/index.mjs
 # env JIMCAST_PLUGINS_DIR overrides the destination; scripts/sync-plugin.sh is an alias
 ```
 
+## Dev and prod
+
+Each app has its own **home**: `~/.jimcast` (prod) or any other directory (a test app, e.g. `jimcast-core/.jimcast.dev`). The SDK paths (`pluginDataDir()`, `pluginDataFile()`, `pluginConfigFile()`) follow the home of the app that runs the plugin, so a plugin under test never touches prod data. Never hardcode `~/.jimcast` in plugin code.
+
+```bash
+./scripts/install.sh --dev  <name|path>   # into <jimcast-core>/.jimcast.dev (the test app)
+./scripts/install.sh --prod <name|path>   # into ~/.jimcast (the real app)
+./scripts/install.sh --home <dir> <name>  # into any other home
+```
+
+Drive the test app from the CLI with `JIMCAST_HOME=<that home> jimcast ...` (see `jimcast doctor`). Do not export `JIMCAST_HOME` globally.
+
 ## Conventions
 
 - One folder = one plugin. Keep plugins self-contained; no cross-plugin imports.
