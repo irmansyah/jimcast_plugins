@@ -317,7 +317,7 @@ packages:
     version: 0.1.0
 
   '@jimcast/sdk@file:vendor/jimcast-sdk-0.1.0.tgz':
-    resolution: {integrity: sha512-fSX5xeIUZoMoDerpK0mUljpFNxExWdlEcBZd+lY8NltK8u/PNPprI6HMtuYRed6fPHpEOYmIv3XdjkgI2LFPIQ==, tarball: file:vendor/jimcast-sdk-0.1.0.tgz}
+    resolution: {integrity: sha512-l7DeFcTh+M8GQF2sIVC13xFDHzmuTNQhF/uoGBtYyUIkW7QZRSHTvIgNDQowTA8ZE/Aci3F2gQGN53rKyxFcIQ==, tarball: file:vendor/jimcast-sdk-0.1.0.tgz}
     version: 0.1.0
     engines: {node: '>=18.0.0'}
 
