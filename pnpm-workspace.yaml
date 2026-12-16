@@ -1,3 +1,7 @@
 packages:
   - "plugins/*"
   - "examples/*"
+
+overrides:
+  "@jimcast/sdk": file:./vendor/jimcast-sdk-0.1.0.tgz
+  "@jimcast/protocol": file:./vendor/jimcast-protocol-0.1.0.tgz

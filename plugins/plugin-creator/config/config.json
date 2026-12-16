@@ -1,1 +1,1 @@
-{ "repo": "~/works/_startup/jimcast/jimcast-plugins", "agent_command": "claude" }
+{ "workspace": "~/works/_startup/jimcast/jimcast-workspace", "agent_command": "claude", "jimcast_bin": "" }

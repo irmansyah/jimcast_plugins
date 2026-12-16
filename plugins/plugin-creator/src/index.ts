@@ -25,10 +25,10 @@ function row(ctx: ExecutionContext, id: string, label1: string, label2: string,
 async function render(ctx: ExecutionContext) {
   const cfg = await sh.loadConfig(ctx);
   const st = await sh.readState(ctx, cfg);
-  const openConfig = row(ctx, "config", "Open config", `repo: ${cfg.repo}`,
+  const openConfig = row(ctx, "config", "Open config", `workspace: ${cfg.workspace}`,
     () => ctx.exec(`open -t ${sh.shq(sh.CONFIG)}`));
-  if (!st.repoOk)
-    return { type: "list" as const, datas: [row(ctx, "err", "Plugins repo not found", "set \"repo\" in the config"), openConfig] };
+  if (!st.jcOk)
+    return { type: "list" as const, datas: [row(ctx, "err", "jimcast CLI not found", "set \"jimcast_bin\" in the config"), openConfig] };
 
   const { name } = st;
   const datas = [row(ctx, "name", name || "Copy a name, then press Enter", "Enter: paste name from clipboard",
@@ -39,16 +39,19 @@ async function render(ctx: ExecutionContext) {
     })];
 
   if (name && !st.exists)
-    datas.push(row(ctx, "create", "Create plugin", `plugins/${name}`, () => sh.create(ctx, cfg, name), "Created"));
+    datas.push(row(ctx, "create", "Create plugin", `${cfg.workspace}/${name}`, () => sh.create(ctx, cfg, name), "Created"));
   if (name && st.exists) {
-    const [state, who] = st.install.split(" ");
+    const [state, who, mode] = st.install.split(" ");
+    const sub = (m: string, idle: string) => who === name && mode === m ? `${state} (log in plugin data)` : idle;
     datas.push(
       row(ctx, "docs", "Copy docs for LLM", "paste into any chat", () => sh.copyDocs(ctx, cfg, name), "Docs copied"),
       row(ctx, "agent", "Open agent", cfg.agent_command, () => sh.agent(ctx, cfg, name)),
-      row(ctx, "install", "Install", who === name ? `${state} (log in plugin data)` : "build and copy",
-        () => sh.install(ctx, cfg, name)),
-      row(ctx, "reveal", "Reveal in Finder", `plugins/${name}`,
-        () => ctx.exec(`open -R ${sh.shPath(cfg.repo)}/plugins/${sh.shq(name)}`)),
+      row(ctx, "install-dev", "Install as -dev", sub("dev", "side-by-side test copy"),
+        () => sh.installDev(ctx, cfg, name)),
+      row(ctx, "install", "Install", sub("copy", "real copy"), () => sh.install(ctx, cfg, name)),
+      row(ctx, "check", "Check", "data-path rules", () => sh.check(ctx, cfg, name), "Check passed"),
+      row(ctx, "reveal", "Reveal in Finder", `${cfg.workspace}/${name}`,
+        () => ctx.exec(`open -R ${sh.dirOf(cfg, name)}`)),
       row(ctx, "new", "New plugin", "clear the name", () => sh.setName(ctx, "")),
     );
   }
@@ -80,7 +83,9 @@ export const widget = createWidget({
       command("new", "Create a plugin", sh.create),
       command("copy-docs", "Copy docs for an LLM", sh.copyDocs),
       command("agent", "Open an agent", sh.agent),
-      command("install", "Install in the background", sh.install),
+      command("install-dev", "Install a -dev copy in the background", sh.installDev),
+      command("install", "Install a real copy in the background", sh.install),
+      command("check", "Check the data-path rules", sh.check),
     ],
   },
   render,

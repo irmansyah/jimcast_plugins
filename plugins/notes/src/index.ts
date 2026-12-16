@@ -60,7 +60,7 @@ type Exec = Pick<ExecutionContext, "exec">;
 const shq = (s: string) => `'${s.replace(/'/g, `'\\''`)}'`;
 // "~/x/y" -> "$HOME"'/x/y' (adjacent quoted strings = one word)
 const shPath = (p: string) =>
-  p === "~" ? '"$HOME"' : p.startsWith("~/") ? `"$HOME"${shq(p.slice(1))}` : shq(p);
+  p === "~" ? '"$HOME"' : p.startsWith("~/") ? `"$HOME"${shq(p.slice(1))}` : shq(p); // data-path-ok
 
 // ~/.jimcast/plugin-data/<plugin id>/ (pluginDataDir() reads the env core sets at spawn)
 const DIR = pluginDataDir();
