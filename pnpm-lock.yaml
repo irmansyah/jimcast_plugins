@@ -220,42 +220,6 @@ importers:
         specifier: ^5.6.0
         version: 5.9.3
 
-  plugins/plugin-creator:
-    devDependencies:
-      '@jimcast/protocol':
-        specifier: file:../../vendor/jimcast-protocol-0.1.0.tgz
-        version: file:vendor/jimcast-protocol-0.1.0.tgz
-      '@jimcast/sdk':
-        specifier: file:../../vendor/jimcast-sdk-0.1.0.tgz
-        version: file:vendor/jimcast-sdk-0.1.0.tgz
-      '@types/node':
-        specifier: ^22.0.0
-        version: 22.20.7
-      tsdown:
-        specifier: '>=0.15.0'
-        version: 0.23.7(typescript@5.9.3)
-      typescript:
-        specifier: ^5.6.0
-        version: 5.9.3
-
-  plugins/plugin-creator.bak:
-    devDependencies:
-      '@jimcast/protocol':
-        specifier: file:../../vendor/jimcast-protocol-0.1.0.tgz
-        version: file:vendor/jimcast-protocol-0.1.0.tgz
-      '@jimcast/sdk':
-        specifier: file:../../vendor/jimcast-sdk-0.1.0.tgz
-        version: file:vendor/jimcast-sdk-0.1.0.tgz
-      '@types/node':
-        specifier: ^22.0.0
-        version: 22.20.7
-      tsdown:
-        specifier: '>=0.15.0'
-        version: 0.23.7(typescript@5.9.3)
-      typescript:
-        specifier: ^5.6.0
-        version: 5.9.3
-
   plugins/pomodoro:
     devDependencies:
       '@jimcast/protocol':
@@ -335,7 +299,7 @@ packages:
     version: 0.1.0
 
   '@jimcast/sdk@file:vendor/jimcast-sdk-0.1.0.tgz':
-    resolution: {integrity: sha512-l7DeFcTh+M8GQF2sIVC13xFDHzmuTNQhF/uoGBtYyUIkW7QZRSHTvIgNDQowTA8ZE/Aci3F2gQGN53rKyxFcIQ==, tarball: file:vendor/jimcast-sdk-0.1.0.tgz}
+    resolution: {integrity: sha512-VdCJ0XqRlK6/QeSOizFUs3IAsT6vDZxmhTm0FotPSD3JAnikPIRrIizGZvpm0SX4x5EVbEZiJq5a8wS/xAgc/g==, tarball: file:vendor/jimcast-sdk-0.1.0.tgz}
     version: 0.1.0
     engines: {node: '>=18.0.0'}
 
