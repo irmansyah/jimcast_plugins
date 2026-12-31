@@ -77,7 +77,7 @@ plugin data dir. CLI `zip` and `trash --yes` wait for the result instead.
 The island shows progress: bytes for copy and move (`Copying <name> · 1.2 GB of 3.4 GB`), items for Trash,
 and files and folders for zip. A finished job shows `✓ Copied <name>` briefly; a failure sends a toast.
 Both need the island to be enabled. The panel footer shows the running status and the last result, and
-redraws every second once a key has been pressed. The progress bar and panel refresh are not yet
+redraws every second once a key has been pressed. Panel refresh is not yet
 confirmed in the running app.
 
 ## Tests
