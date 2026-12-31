@@ -42,9 +42,23 @@ const keyLabelsOf = async (ctx: ExecutionContext, specId: string): Promise<Recor
 };
 
 // ── layout constants ────────────────────────────────────────────────────────
-const WINDOW_ROWS = 14;                       // side columns show at most this many rows
+let WINDOW_ROWS = 14;                         // side columns show at most this many rows
 const ROW_PX = 26;
-const COLUMN_HEIGHT = ROW_PX * WINDOW_ROWS + 8;
+let COLUMN_HEIGHT = ROW_PX * WINDOW_ROWS + 8;
+// Space for the section title, the path bar, the footer and the gaps (estimate).
+const CHROME_H = 130;
+
+/** Sizes the columns from the `panel.max_height` setting; unchanged if unreadable. */
+async function fitHeight(ctx: ExecutionContext): Promise<void> {
+  try {
+    const max = (await ctx.getConfig<{ max_height?: number }>("panel"))?.max_height;
+    if (!max) return;
+    WINDOW_ROWS = Math.max(5, Math.floor((max - CHROME_H - 8) / ROW_PX));
+    COLUMN_HEIGHT = ROW_PX * WINDOW_ROWS + 8;
+  } catch (e) {
+    console.error("[finder] could not read panel height", e);
+  }
+}
 const IMAGE_H = 200;
 const LABEL_MAX: Record<number, number> = { 1: 56, 2: 36, 3: 24 };
 const ELLIPSIS = "…";
@@ -183,6 +197,12 @@ async function listColumn(
     });
   });
 
+  // Where the cursor lands on entering: the selection, else the first entry.
+  if (navigable) {
+    const focus = datas.find((d) => d.id === `${ROW_PREFIX}${selectedPath}`) ?? datas[0];
+    if (focus) focus.initialFocus = true;
+  }
+
   if (!navigable && names.length > start + WINDOW_ROWS) {
     datas.push({
       id: `${OWNS}-more:${dir}`, pinned: true,
@@ -217,6 +237,7 @@ function dirsColumn(ctx: ExecutionContext, dirs: InitDir[]): GroupSection {
     },
     action: act(ctx, jumpCmd(d.path), "refresh"),
   }));
+  if (datas[0]) datas[0].initialFocus = true;
   if (!datas.length) {
     datas.push({
       id: `${OWNS}-dirs-empty`, pinned: true,
@@ -388,6 +409,7 @@ function marksFooter(ctx: ExecutionContext, count: number, confirming: boolean, 
 }
 
 export async function render(ctx: ExecutionContext): Promise<WidgetContent> {
+  await fitHeight(ctx);
   const [st, labels] = await Promise.all([
     loadFinderState(ctx),
     keyLabelsOf(ctx, pluginId()),
