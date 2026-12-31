@@ -4,7 +4,7 @@
 
 Manifest and build
 - [ ] `package.json`: `name` (reverse-DNS), `main: "dist/index.mjs"`, `type: "module"`, `jimcast.capabilities`
-- [ ] capabilities: `shell` (any `ctx.exec`), `widget-cli` (if `cli`), `widget-keys` (if `keys`); `core_commands` if `runCoreCommand` is used
+- [ ] capabilities: `shell` (any `ctx.exec`), `widget-cli` (if `cli`), `widget-keys` (if `keys`), `island` (if `island`); `core_commands` if `runCoreCommand` is used
 - [ ] `jimcast.widgets[]` only for extra widgets / manifest `repeat`; every entry has an `id`
 - [ ] `tsdown.config.ts` bundles `@jimcast/*` (core copies only `dist/` + `package.json`)
 - [ ] `jimcast.config` (plain folder name, exists) holds default config files; `jimcast.app_config` (plain file name, valid JSON) if an alias/config fragment is shipped

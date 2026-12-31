@@ -47,7 +47,7 @@
 35. **`ctx.runCoreCommand(argv)`** rejects unless the command is in `jimcast.core_commands` (dotted words, `*` wildcard). Wrap in try/catch and report with `ctx.showToast`.
 36. **`nav` handlers must not `ctx.dispatch`**; core re-renders after them. `left`/`right` need `tree`.
 37. **`definePlugin` takes `{ description, widgets, search?, corpus? }`**: no `name`.
-38. **Capabilities**: `shell`, `widget-cli`, `widget-keys` (and `fs:read`, `network`, `notify`); unknown strings are ignored, so a typo fails silently.
+38. **Capabilities**: `shell`, `widget-cli`, `widget-keys`, `island` (and `fs:read`, `network`, `notify`); unknown strings are ignored, so a typo fails silently.
 39. **`WidgetItem.style` honours only `background`, `borderColor`, `borderWidth`, `borderRadius`, `padding`.** Extra keys type-check when passed through a variable but are ignored at render time.
 40. **The CLI target is the plugin id or a catalog alias**; legacy per-plugin `x<name>` CLI ids no longer exist. Do not copy them from old code or comments.
 41. **Config seeding never overwrites.** `install.sh` copies `jimcast.config` files into `<home>/plugin-data/<package name>/<config dir>/` only when absent; user edits survive reinstalls and new defaults do not propagate.

@@ -16,7 +16,7 @@ createWidget({
   render: async (ctx, params?) => WidgetContent,
   // or instead of render:  renderQuery: (ctx, q) => WidgetContent | null   (search-driven; null hides the widget)
 })
-definePlugin({ description, widgets: [widget], search?, corpus? })    // no `name`: it is package.json name
+definePlugin({ description, widgets: [widget], search?, corpus?, island? })    // no `name`: it is package.json name
 bootstrapPlugin(plugin)           // from "@jimcast/sdk/runtime"; last line of index.ts
 ```
 
@@ -128,7 +128,7 @@ Scoring helpers: `scoreFields(query, [{ text, weight }])` (exact ×10, prefix ×
 
 - Everything under `jimcast` is optional. `widgets[]` is only for extra widgets or manifest-level `show_in` / `searchable` / `repeat` (manifest `repeat` wins over `createWidget`'s). **Each entry's `id` is required** (the suffix after `<plugin id>.`); the main widget is never listed.
 - `show_in` empty = `["default"]`; `searchable` default true; `repeat.seconds` clamped to ≥ 1.
-- `capabilities` core understands: `shell`, `fs:read`, `network`, `notify`, `widget-cli`, `widget-keys`; unknown strings are ignored.
+- `capabilities` core understands: `shell`, `fs:read`, `network`, `notify`, `widget-cli`, `widget-keys`, `island`; unknown strings are ignored.
 - `config`: plain folder name (no `/`, `..`, not `.`) in the plugin repo whose files `install.sh` seeds into the plugin's data dir (see Install below). `app_config`: plain file name of a JSON fragment for the host `config.json` (e.g. a widget alias); installed next to `package.json`, must be valid JSON.
 - `core_commands`: allow-list for `ctx.runCoreCommand`; argv words joined by dots (`["profile","use",id]` → `"profile.use"`), `*` wildcard (`"panel.*"`).
 
@@ -213,6 +213,31 @@ What gets installed (`<home>` = the resolved home):
 - Afterwards reload jimcast-core; fully quit and relaunch when the plugin process was already running or commands/keys changed.
 
 Examples: `./scripts/install.sh my-plugin`, `./scripts/install.sh --dev --no-build my-plugin`, `./scripts/install.sh community:other --dev`, `./scripts/install.sh --repo all --dev --all`.
+
+## Island
+
+A small pill outside the command bar that shows rows from plugins. Add `"island"` to
+`jimcast.capabilities` and pass `island` to `definePlugin`:
+
+```ts
+definePlugin({ widgets: [widget], island: async (ctx): Promise<IslandRow[]> =>
+  [{ id: "sync", name: "Sync", title: "Syncing", busy: true }] })
+```
+
+| Field | Meaning |
+|---|---|
+| `title` | required text |
+| `id` | stable id; a row with an `id` and no `progress` gets "started" and "finished" messages |
+| `name` | name used in those messages (default: `title`) |
+| `busy` | spinner instead of an idle circle |
+| `progress` | 0 to 100; shows a bar and the title |
+
+- `IslandRow.icon` exists in the type, but core currently ignores it.
+- Core polls every 5 s, or every 1 s while any row has `progress`. The first answer announces nothing.
+- Rows are grouped per plugin: several progress rows show one averaged bar, the first title and `+N`.
+- Return `[]` to show nothing. Clicking the group opens the plugin's panel. The user can disable the island.
+- `jimcast.icon` in `package.json`: an SVG or PNG path inside the installed plugin folder (up to 64 KB,
+  e.g. `dist/icons/x.svg`, so the build must copy it), or a short text symbol. Default: a letter from the plugin id.
 
 ## User config file
 

@@ -39,7 +39,7 @@ Users interact by keyboard, mouse and CLI. The plugin never draws: it returns a 
 6. Plugin data only via `pluginDataFile(name)` / `pluginDataDir()` (→ `~/.jimcast/plugin-data/<plugin id>/`) or `ctx.storage`. Never write `~/.jimcast`, `$HOME`, `/tmp` or `ext-` paths in plugin code.
 7. Colours: `ctx.host.theme.colors` with a fallback for every key, or preset names.
 8. `repeat` for anything that changes by itself; core needs its repeat support (see core-quirks).
-9. Capabilities in `package.json`: `shell` (any `ctx.exec`), `widget-cli`, `widget-keys`. `core_commands` allow-lists `ctx.runCoreCommand`.
+9. Capabilities in `package.json`: `shell` (any `ctx.exec`), `widget-cli`, `widget-keys`, `island`. `core_commands` allow-lists `ctx.runCoreCommand`.
 10. `ctx.keyLabels()` is async. Widget keys work only while the widget is the open expandable.
 11. Never `rm` user files: move to Trash. Destructive CLI verbs need `--yes`.
 12. stdout is the RPC channel: never `console.log`; use `console.error`.
