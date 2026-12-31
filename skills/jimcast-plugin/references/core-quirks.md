@@ -4,19 +4,19 @@
 
 ## Loading and routing
 
-1. **`repeat` has two sources, manifest first.** `package.json` `jimcast.widgets[].repeat` wins (even `enable:false`); otherwise core uses the `repeat` from `createWidget`, learned from the first render. Both need core's repeat patches (`docs/core-changes.md`); without them a widget renders once and updates on actions only.
-2. **`jimcast.widgets[]`** gives `show_in`, `searchable`, `repeat`. Each entry's `id` is REQUIRED (the suffix after `<plugin id>.`): a missing `id` makes the manifest fail to parse. The main widget is never listed. Undeclared widgets render only where `profiles.json` places them, in default mode.
-3. **Id prefixes are global.** Core routes keys, CLI and live-select by item-id prefix. Core's built-ins own `fm`, `cp`, `em`, `cal-`, `pomodoro`; reuse them and core handles your rows. Use `ext…`.
-4. **Spec ids default to the FULL widget id** (`cli.id ?? widgetId`; the plugin id for the main widget), not the last segment. Duplicate spec ids / command ids are logged to stderr. `owns` is required and must be specific.
+1. **`repeat` has two sources, manifest first.** `package.json` `jimcast.widgets[].repeat` wins (even `enable:false`); otherwise core uses the `repeat` from `createWidget`, learned from the first render. Both need core's repeat patches (`docs/core-changes.md`); without them a panel renders once and updates on actions only.
+2. **`jimcast.widgets[]`** gives `show_in`, `searchable`, `repeat`. Each entry's `id` is REQUIRED (the suffix after `<plugin id>.`): a missing `id` makes the manifest fail to parse. The main panel is never listed. Undeclared panels render only where `profiles.json` places them, in default mode.
+3. **Id prefixes are global.** Core routes keys, CLI and live-select by item-id prefix. Core's built-ins own short prefixes; reuse one and core handles your rows. Use `ext…`.
+4. **Spec ids default to the FULL panel id** (`cli.id ?? widgetId`; the plugin id for the main panel), not the last segment. Duplicate spec ids / command ids are logged to stderr. `owns` is required and must be specific.
 5. **Core copies only `dist/` and `package.json`.** No `node_modules` at runtime: bundle the SDK.
-6. **Widget id routing**: `render_widget` takes the first dot-separated segment as the plugin name.
-7. **Actions** from plugins are serialized as function ids; they work only for items core knows how to dispatch back. `then: "expand"` is for static `cmd` actions and `expandable` widgets.
-8. **Search**: `section.querySearchActive` controls whether the widget takes part (set `false` for pane-style UIs whose rows must always show); `searchable:false` in the manifest hides expensive widgets from search-only results.
+6. **Panel id routing**: `render_widget` takes the first dot-separated segment as the plugin name.
+7. **Actions** from plugins are serialized as function ids; they work only for items core knows how to dispatch back. `then: "expand"` is for static `cmd` actions and `expandable` panels.
+8. **Search**: `section.querySearchActive` controls whether the panel takes part (set `false` for pane-style UIs whose rows must always show); `searchable:false` in the manifest hides expensive panels from search-only results.
 9. **Stateless by design**: nothing persists in the plugin process between renders that you can rely on.
 10. **Fonts and radius**: core's `theme.font.*`, `radius.*`, `alpha()` are not in the SDK: use local constants/helpers (`alpha` = append a 2-digit hex alpha to `#rrggbb`).
 11. **Specs are registered once per plugin process** (`listWidgetSpecs`). New CLI commands / key actions / nav handlers need a full quit and relaunch of core, not a reload. Plugin processes outlive reloads.
 12. **`showIn` and `repeat` are sent with every render** along with `title`, `titleShow`, `navigationActive`, `querySearchActive`, `padding`.
-13. **`renderQuery` widgets** receive the search text and may return `null`, which hides the widget.
+13. **`renderQuery` panels** receive the search text and may return `null`, which hides the panel.
 
 ## Rendering
 
@@ -41,7 +41,7 @@
 29. **`run` must return `Promise<void>`**: `run: () => ctx.exec(cmd)` is a type error; write `async () => { await ctx.exec(cmd); }`.
 30. **Action closures are registered by `scope + item id`** (`<widgetId>[:<sectionId>]` + id; `clickAction` adds `:click`). Two items with the same id in the same widget/section overwrite each other's action. Re-rendering overwrites its entry, so `repeat` does not leak. Closures keep the render-time `ctx`.
 31. **CLI / key / nav / expandable contexts get an empty `env` and the default theme** (core sends only a theme name on render). Read colours in `render`, not in handlers.
-32. **`ctx.keyLabels()` is async** and resolves `{}` for an unknown spec id, `""` for unbound actions. **Widget keys are active only while the widget is the open expandable.**
+32. **`ctx.keyLabels()` is async** and resolves `{}` for an unknown spec id, `""` for unbound actions. **Panel keys are active only while the panel is the open expandable.**
 33. **`ctx.storage` is async** (strings only; 100 KB per value; 10 MB per plugin). Shell scripts cannot read it: state a script or background job needs stays in `pluginDataFile()` files.
 34. **The plugin is a Node process.** It can read/write host-owned files with `node:fs/promises` and `process.env.JIMCAST_HOME` (set by core; fallback `~/.jimcast`) without extra capabilities. That is not plugin data: mark such lines `data-path-ok`.
 35. **`ctx.runCoreCommand(argv)`** rejects unless the command is in `jimcast.core_commands` (dotted words, `*` wildcard). Wrap in try/catch and report with `ctx.showToast`.
@@ -50,7 +50,7 @@
 38. **Capabilities**: `shell`, `widget-cli`, `widget-keys`, `island` (and `fs:read`, `network`, `notify`); unknown strings are ignored, so a typo fails silently.
 39. **`WidgetItem.style` honours only `background`, `borderColor`, `borderWidth`, `borderRadius`, `padding`.** Extra keys type-check when passed through a variable but are ignored at render time.
 40. **The CLI target is the plugin id or a catalog alias**; legacy per-plugin `x<name>` CLI ids no longer exist. Do not copy them from old code or comments.
-41. **Config seeding never overwrites.** `install.sh` copies `jimcast.config` files into `<home>/plugin-data/<package name>/<config dir>/` only when absent; user edits survive reinstalls and new defaults do not propagate.
-42. **Dev vs prod home.** `--dev` installs into `<jimcast-core>/.jimcast.dev`, prod into `~/.jimcast`. The SDK's data/config path helpers use `~/.jimcast/plugin-data/<id>/` regardless (OS home dir, not `JIMCAST_HOME`), so a dev install's seeded config may not be found: write a first-run default, or read `process.env.JIMCAST_HOME` yourself.
+41. **Config seeding never overwrites.** The installer copies `jimcast.config` files into `<home>/plugin-data/<package name>/<config dir>/` only when absent; user edits survive reinstalls and new defaults do not propagate.
+42. **Home and `--dev`.** `--home` (or `JIMCAST_HOME`) picks the Jimcast home. `jimcast plugin install . --dev` is unrelated to that: it installs a side-by-side `<id>-dev` copy into the same home, with its own plugin data. the SDK data and config helpers follow the home of the running app, so a test home never touches real plugin data. Never read or write `~/.jimcast` yourself.
 43. **Installed folder = package `name`**, and `jimcast.config` / `jimcast.app_config` must be plain names (no slashes, no `..`) of things that exist in the plugin folder, or the install aborts.
 44. **A fixed section height clips or scrolls content that is taller than it.** Tiles are square, so their height depends on window width; `rows` bars and text lines add padding. Fix heights only on content you intend to scroll.

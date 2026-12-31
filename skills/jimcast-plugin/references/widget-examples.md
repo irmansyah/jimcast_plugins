@@ -1,4 +1,4 @@
-# Standard widget recipes
+# Standard panel recipes
 
 ## skills/jimcast-plugin/references/widget-examples.md
 

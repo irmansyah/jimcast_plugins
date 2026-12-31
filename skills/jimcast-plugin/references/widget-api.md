@@ -1,4 +1,4 @@
-# Widget API cheat sheet
+# Panel API cheat sheet
 
 ## skills/jimcast-plugin/references/widget-api.md
 
@@ -6,21 +6,21 @@
 
 ```ts
 createWidget({
-  id?: "rows",                       // local id, no dots. OMIT for the main widget (full id = plugin id)
+  id?: "rows",                       // local id, no dots. OMIT for the main panel (full id = plugin id)
   section: { title, titleShow, navigationActive, querySearchActive, padding },   // all optional
   showIn: ["default"],               // modes; optional
   repeat: { enable: true, seconds: 1 },   // re-render every N s while visible
   action, expandable, nav,           // advanced, see advanced-patterns.md
-  cli:  { id?, owns, commands },     // owns = item-id prefix(es), required; id defaults to the full widget id: omit
+  cli:  { id?, owns, commands },     // owns = item-id prefix(es), required; id defaults to the full panel id: omit
   keys: { id?, owns, actions },
   render: async (ctx, params?) => WidgetContent,
-  // or instead of render:  renderQuery: (ctx, q) => WidgetContent | null   (search-driven; null hides the widget)
+  // or instead of render:  renderQuery: (ctx, q) => WidgetContent | null   (search-driven; null hides the panel)
 })
 definePlugin({ description, widgets: [widget], search?, corpus?, island? })    // no `name`: it is package.json name
 bootstrapPlugin(plugin)           // from "@jimcast/sdk/runtime"; last line of index.ts
 ```
 
-Full ids: main widget = plugin id; extra widget = `<plugin id>.<local id>`. Convention: `export const plugin = definePlugin(...); export default plugin; bootstrapPlugin(plugin);`
+Full ids: main panel = plugin id; extra panel = `<plugin id>.<local id>`. Convention: `export const plugin = definePlugin(...); export default plugin; bootstrapPlugin(plugin);`
 
 ## ctx: ExecutionContext
 
@@ -34,14 +34,14 @@ Full ids: main widget = plugin id; extra widget = `<plugin id>.<local id>`. Conv
 | `ctx.appendOutput(line)` | output panel |
 | `ctx.runCoreCommand(argv, { cwd })` | same grammar as the `jimcast` CLI; argv must be allowed by `jimcast.core_commands`; absolute paths |
 | `ctx.getConfig<T>(section)` | read a host config section (e.g. `"key_bindings"`) |
-| `ctx.keyLabels(specId)` | **async** → `Record<actionId, label>`; unbound = `""`; `{}` if unknown. `specId` = keys spec id = full widget id by default → `pluginId()` for the main widget. Cached 1.5 s |
+| `ctx.keyLabels(specId)` | **async** → `Record<actionId, label>`; unbound = `""`; `{}` if unknown. `specId` = keys spec id = full panel id by default → `pluginId()` for the main panel. Cached 1.5 s |
 | `ctx.host.theme.colors` | `fg fg2 fg4 bg bg1 bg2 bg3 blue yellow brightGreen brightRed brightAqua brightYellow brightOrange brightBlue …` |
 | `ctx.env` | `{ jimcastVersion, platform, pluginVersion }` (empty in CLI / key / nav handlers) |
 | CLI ctx adds `args`, `cwd`, `dispatch(item, opts)`, `showBar()` | |
 | Key ctx adds `focusedItemId`, `dispatch(item, opts)` | |
 
 From `@jimcast/sdk`: `pluginId()`, `pluginDataFile(name)`, `pluginDataDir()`, `pluginConfigDir()`, `pluginConfigFile(name)`, `qualifyWidgetId()`, `execSucceeded(res)`, `execFailed(res)`, `scoreFields`, `attributeFields`, `documentFields`, `FIELD_WEIGHT`, `parseKey`, `keyLabel`.
-`pluginDataFile(name)`: relative name matching `[A-Za-z0-9._/-]`, no `..`; creates parent dirs synchronously; safe at module load. `pluginConfigFile(name)`: default config seeded by `install.sh` from the folder named in `package.json` `jimcast.config`.
+`pluginDataFile(name)`: relative name matching `[A-Za-z0-9._/-]`, no `..`; creates parent dirs synchronously; safe at module load. `pluginConfigFile(name)`: default config seeded by the installer from the folder named in `package.json` `jimcast.config`.
 
 ### exec options
 
@@ -75,7 +75,7 @@ async () => { await ctx.copyToClipboard(x) }                        // 2. bare f
 ```
 
 `run` is `(values?: Record<string,string>) => Promise<void>`: never `run: () => ctx.exec(...)` (type error).
-`then`: `"refresh" | "dismiss" | "refresh|dismiss"` (and `"expand"` for `expandable` widgets). `insertQuery` writes into the search input.
+`then`: `"refresh" | "dismiss" | "refresh|dismiss"` (and `"expand"` for `expandable` panels). `insertQuery` writes into the search input.
 `NonNullable<WidgetItem["action"]>` types an action without importing a name. A `form`'s `action.run(values)` receives `{ [fieldId]: string }`.
 A helper that only needs `exec` can take `type Exec = Pick<ExecutionContext, "exec">`: render, CLI and key contexts all satisfy it.
 Helpers used everywhere:
@@ -100,7 +100,7 @@ createWidget({ expandable: true, render: () => ({
   type: "rows", datas: [{ id: "extdemo-a", attribute: { label1: "Open" }, action: { then: "expand" } }],
   expandable: [{ id: "extdemo-a", kind: "custom", render: () => ({ type: "text", data: {...} }) }],
 }) })
-// { id, kind:"widget", widgetId: "rows" | full id, params? }  → another widget of this plugin
+// { id, kind:"widget", widgetId: "rows" | full id, params? }  → another panel of this plugin
 // content { type: "panel", child } shows a webview / external component
 ```
 
@@ -126,10 +126,10 @@ Scoring helpers: `scoreFields(query, [{ text, weight }])` (exact ×10, prefix ×
 }
 ```
 
-- Everything under `jimcast` is optional. `widgets[]` is only for extra widgets or manifest-level `show_in` / `searchable` / `repeat` (manifest `repeat` wins over `createWidget`'s). **Each entry's `id` is required** (the suffix after `<plugin id>.`); the main widget is never listed.
+- Everything under `jimcast` is optional. `widgets[]` is only for extra panels or manifest-level `show_in` / `searchable` / `repeat` (manifest `repeat` wins over `createWidget`'s). **Each entry's `id` is required** (the suffix after `<plugin id>.`); the main panel is never listed.
 - `show_in` empty = `["default"]`; `searchable` default true; `repeat.seconds` clamped to ≥ 1.
 - `capabilities` core understands: `shell`, `fs:read`, `network`, `notify`, `widget-cli`, `widget-keys`, `island`; unknown strings are ignored.
-- `config`: plain folder name (no `/`, `..`, not `.`) in the plugin repo whose files `install.sh` seeds into the plugin's data dir (see Install below). `app_config`: plain file name of a JSON fragment for the host `config.json` (e.g. a widget alias); installed next to `package.json`, must be valid JSON.
+- `config`: plain folder name (no `/`, `..`, not `.`) in the plugin folder whose files the installer seeds into the plugin's data dir (see Install below). `app_config`: plain file name of a JSON fragment for the host `config.json` (e.g. a panel alias); installed next to `package.json`, must be valid JSON.
 - `core_commands`: allow-list for `ctx.runCoreCommand`; argv words joined by dots (`["profile","use",id]` → `"profile.use"`), `*` wildcard (`"panel.*"`).
 
 ## Project files (canonical)
@@ -137,18 +137,17 @@ Scoring helpers: `scoreFields(query, [{ text, weight }])` (exact ×10, prefix ×
 `package.json`
 ```json
 {
-  "name": "com.jimcast.plugins.myplugin", "version": "0.1.0", "private": true, "license": "MIT",
+  "name": "com.example.myplugin", "version": "0.1.0", "private": true, "license": "MIT",
   "description": "…", "type": "module", "main": "dist/index.mjs",
   "scripts": { "build": "tsdown", "dev": "tsdown --watch", "typecheck": "tsc --noEmit" },
   "jimcast": { "capabilities": ["shell", "widget-cli", "widget-keys"] },
   "devDependencies": {
-    "@jimcast/protocol": "link:../../../jimcast-sdk/packages/protocol",
-    "@jimcast/sdk": "link:../../../jimcast-sdk/packages/sdk",
+    "@jimcast/protocol": "^0.1.0",
+    "@jimcast/sdk": "^0.1.0",
     "@types/node": "^22.0.0", "tsdown": ">=0.15.0", "typescript": "^5.6.0"
   }
 }
 ```
-(`link:` paths assume `jimcast-sdk` is a sibling of the plugins repo.)
 
 `tsconfig.json`
 ```json
@@ -187,32 +186,18 @@ export default plugin;
 bootstrapPlugin(plugin);
 ```
 
-## Install (`scripts/install.sh`) and config seeding
+## Install and config seeding
 
-`./scripts/install.sh [repo flags] [target flags] [build flags] <plugin>... | --all` (needs `node`, `pnpm`; `rsync` optional).
+`jimcast plugin install <folder> [--dev] [--no-build] [--no-reload] [--home <dir>]` (needs `node` and `pnpm`).
 
-| Flags | Meaning |
-|---|---|
-| `<plugin>` | folder name (looked up in `plugins/` and `examples/` of the selected repos), `community:<name>` (one repo only), `plugins/<name>`, or any directory with a `package.json` |
-| `--main` (default), `--community`, `--internal`, `--repo <main\|community\|internal\|all\|path>` | which repos to search, in the order given. Sibling repos are expected next to this one (`../jimcast-plugins-community`, …); override the parent with `JIMCAST_REPOS_DIR` |
-| `--prod` (default) | install into `~/.jimcast` |
-| `--dev` | install into `<jimcast-core>/.jimcast.dev` (`JIMCAST_CORE_HOME`, default `../jimcast-core`) |
-| `--home <path>` | any jimcast home. With no target flag: `$JIMCAST_HOME` if set, else `~/.jimcast` |
-| `--release` (default) | `pnpm build` |
-| `--debug` | `pnpm build:dev` if the plugin defines it, else `pnpm build` with `NODE_ENV=development` |
-| `--no-build` | copy the existing `dist/` |
-| `--all` | every plugin in `plugins/` of the selected repos (failures listed at the end) |
-
-Root overrides: `JIMCAST_PLUGINS_DIR` (default `<home>/plugins`), `JIMCAST_PLUGIN_DATA_DIR` (default `<home>/plugin-data`).
-
-What gets installed (`<home>` = the resolved home):
-- `<home>/plugins/<package name>/`: `dist/` (mirrored, stale files removed), `package.json`, `manifest.json` if present, the `app_config` file if declared (a stale one is removed when no longer declared). The folder name is always the package `name`; core routes widget ids on it.
-- **Config seeding**: if `package.json` declares `jimcast.config`, every file of that folder is copied to `<home>/plugin-data/<package name>/<config dir>/` **only if it does not exist there yet** (existing files are kept, never overwritten). Changed defaults in the repo therefore do not reach an installed config; delete the installed file to re-seed.
-- `app_config` is installed with the plugin; merge it into `<home>/config.json` if core does not apply it automatically (the script prints a reminder).
-- Plugin flavor is detected: `vite.config.ts` = react webview (`dist/` + optional `dist-backend/`), `tsdown.config.ts` = native widget plugin (`dist/` only).
-- Afterwards reload jimcast-core; fully quit and relaunch when the plugin process was already running or commands/keys changed.
-
-Examples: `./scripts/install.sh my-plugin`, `./scripts/install.sh --dev --no-build my-plugin`, `./scripts/install.sh community:other --dev`, `./scripts/install.sh --repo all --dev --all`.
+- Builds with `pnpm install && pnpm build`, then copies `dist/`, `dist-backend/` (if present), `package.json`, `manifest.json` (if present) and the `app_config` file (if declared) to `<home>/plugins/<installed name>/`. Stale files are removed. The folder name is always the package `name`; core routes panel ids on it.
+- `--dev` installs a side-by-side copy named `<package name>-dev`, with its own alias and its own plugin data. Only the installed `package.json` is renamed; your source is untouched. Without `--dev` the real copy is installed.
+- Registers `"<alias>": { "use": "<installed name>" }` under `widgets` in `<home>/config.json`. An existing alias is never overwritten.
+- **Config seeding**: if `package.json` declares `jimcast.config`, every file of that folder is copied to `<home>/plugin-data/<installed name>/<config dir>/` only if it does not exist there yet. User edits survive reinstalls; changed defaults do not reach an existing install.
+- `app_config` is installed with the plugin; merge it into `<home>/config.json` if core does not apply it automatically.
+- `<home>` is `--home`, else `JIMCAST_HOME`, else `~/.jimcast`.
+- A bare name (`jimcast plugin install <name>`) installs from the official registry; a local folder must be written as a path (`./x`, `/abs/x`).
+- Afterwards the installer asks the running app to reload. Fully quit and relaunch when the plugin process was already running or its commands or keys changed.
 
 ## Island
 
@@ -243,7 +228,7 @@ definePlugin({ widgets: [widget], island: async (ctx): Promise<IslandRow[]> =>
 
 `"jimcast": { "config": "config" }` sends the plugin's `config/` folder, as a folder, into `<home>/plugin-data/<plugin id>/`: `config/init_dirs.json` in the repo becomes `<home>/plugin-data/<plugin id>/config/init_dirs.json`, read with `pluginConfigFile("init_dirs.json")`. Ship defaults this way (e.g. `config/config.json`). They land in `<home>/plugin-data/<plugin id>/config/config.json` (prod: `~/.jimcast/plugin-data/<plugin id>/config/config.json`). Read it with `pluginConfigFile("config.json")` (same name rules as `pluginDataFile`; the folder name comes from `jimcast.config`, default `config`).
 Caveats:
-- The SDK's `pluginDataDir()` / `pluginConfigFile()` resolve under `~/.jimcast/plugin-data/<plugin id>/` using the OS home dir; they do not read `JIMCAST_HOME`. `install.sh --dev` seeds `<jimcast-core>/.jimcast.dev/plugin-data/…`, so a dev install's seeded config is not where the SDK looks (verify against your SDK version). Plugins that must follow the dev home read `process.env.JIMCAST_HOME` themselves.
+- `pluginDataDir()`, `pluginDataFile()`, `pluginConfigDir()` and `pluginConfigFile()` follow `JIMCAST_HOME` (default `~/.jimcast`), so plugin data and seeded config land under `<home>/plugin-data/<plugin id>/` of the app that runs the plugin. The installer seeds `jimcast.config` into the same place. Never read or write `~/.jimcast` yourself.
 - Therefore always handle a missing or empty file by writing a built-in default on first run; the plugin must work without install-time seeding.
 - Read and write the same path: if the plugin keeps its config at `<plugin-data>/<id>/config.json` it will not see the seeded `<plugin-data>/<id>/config/config.json`.
 See advanced-patterns.md for the parse / validate / error-pane pattern.

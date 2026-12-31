@@ -22,9 +22,9 @@ Top level is a `WidgetContent`. Compose with `group`.
 | `form` | `{ fields, submitLabel?, action }` | inputs; `action.run(values)` gets `{ [fieldId]: string }` (toggle = `"true"\|"false"`) |
 | `terminal` | `{ data: { cmd, args? } }` | embedded terminal (`createTmuxTerminalWidget` helper) |
 | `mirror_browser` | `{ data: { browserKind, url } }` | browser tab mirror |
-| `panel` | `{ child, label? }` | webview / external component / another widget |
+| `panel` | `{ child, label? }` | webview / external component / another panel |
 
-A datas-type may also carry `expandable: [...]` when the widget declares `expandable: true`.
+A datas-type may also carry `expandable: [...]` when the panel declares `expandable: true`.
 Form field: `{ id, kind: "text"|"textarea"|"select"|"toggle", label?, description?, placeholder?, options?: {label,value}[], default? }`.
 
 ## Which item fields each type reads

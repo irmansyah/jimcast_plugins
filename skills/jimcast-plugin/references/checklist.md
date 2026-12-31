@@ -5,7 +5,7 @@
 Manifest and build
 - [ ] `package.json`: `name` (reverse-DNS), `main: "dist/index.mjs"`, `type: "module"`, `jimcast.capabilities`
 - [ ] capabilities: `shell` (any `ctx.exec`), `widget-cli` (if `cli`), `widget-keys` (if `keys`), `island` (if `island`); `core_commands` if `runCoreCommand` is used
-- [ ] `jimcast.widgets[]` only for extra widgets / manifest `repeat`; every entry has an `id`
+- [ ] `jimcast.widgets[]` only for extra panels / manifest `repeat`; every entry has an `id`
 - [ ] `tsdown.config.ts` bundles `@jimcast/*` (core copies only `dist/` + `package.json`)
 - [ ] `jimcast.config` (plain folder name, exists) holds default config files; `jimcast.app_config` (plain file name, valid JSON) if an alias/config fragment is shipped
 - [ ] the plugin reads its config from the same path it seeds/writes (`pluginConfigFile`), and writes a default on first run (dev installs seed elsewhere)
@@ -13,7 +13,7 @@ Manifest and build
 
 Ids
 - [ ] no `id` in the main `createWidget`; `definePlugin({ description, widgets })` without `name`; `cli.owns` / `keys.owns` set
-- [ ] item ids unique per widget and per group section, stable across renders, all `ext…`-prefixed (never `fm`, `cp`, `em`, `cal-`, `pomodoro`)
+- [ ] item ids unique per panel and per group section, stable across renders, all `ext…`-prefixed (never a short generic prefix)
 - [ ] group section ids unique
 - [ ] index-based ids where values can repeat
 

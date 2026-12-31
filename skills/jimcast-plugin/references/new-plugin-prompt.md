@@ -12,7 +12,7 @@ src/commands.ts (CLI + keys), plus src/catalog.ts if there is static data.
 
 SPEC
 - Plugin name (human):            <e.g. "Quick Links">
-- Plugin id (reverse-DNS):        <e.g. "com.jimcast.plugins.quick-links">
+- Plugin id (reverse-DNS):        <e.g. "com.example.quick-links">
 - Item id prefix (ext…):          <e.g. "extql">
 - What it does (1-3 sentences):   <…>
 - Views / tabs:                   <each view and the content type: list, rows, tiles, progress, grid-3, group …>

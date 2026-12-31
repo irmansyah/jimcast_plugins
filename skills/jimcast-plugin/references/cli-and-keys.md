@@ -4,12 +4,12 @@
 
 ## CLI: `jimcast panel command <plugin id | alias> <command> [args]`
 
-The target is the plugin id (main widget) or a catalog alias from `config.json`; there is no other CLI name.
+The target is the plugin id (main panel) or a catalog alias from `config.json`; there is no other CLI name.
 
 Needs `"widget-cli"` in `jimcast.capabilities`.
 
 ```ts
-cli: { owns: OWNS, commands: CLI_COMMANDS }       // id defaults to the full widget id (plugin id for the main widget): omit it
+cli: { owns: OWNS, commands: CLI_COMMANDS }       // id defaults to the full panel id (plugin id for the main panel): omit it
 
 export const CLI_COMMANDS: WidgetCliCommand[] = [{
   id: "add", args: ["text..."], title: "Add a task", description: "optional longer help",
@@ -32,13 +32,13 @@ const positional = (ctx: WidgetCliContext) => ctx.args.filter((a) => !a.startsWi
 - List commands: `jimcast panel commands <plugin id>`. A short name: `"<alias>": { "use": "<plugin id>" }` under `widgets` in `config.json`.
 - Convention: `status` (`--json` → return an object) plus verbs. Destructive verbs require `--yes`: `if (!ctx.args.includes("--yes")) throw new Error("… Re-run with --yes.")`.
 - Read state with the same `readState(ctx)` the render uses.
-- A widget that re-renders on `repeat` shows changes without `dispatch`; otherwise dispatch.
+- A panel that re-renders on `repeat` shows changes without `dispatch`; otherwise dispatch.
 - In CLI / key / nav handlers `ctx.env` is empty and `ctx.host.theme` is the default theme: do not read colours there.
 - At start the SDK logs problems to stderr: duplicate spec ids, empty `owns`, duplicate command ids, unparseable key defaults.
 
 ## Keys
 
-Needs `"widget-keys"`. **Active only while the widget is the open expandable**, not while it merely sits in a slot.
+Needs `"widget-keys"`. **Active only while the panel is the open expandable**, not while it merely sits in a slot.
 
 ```ts
 keys: { owns: OWNS, actions: KEY_ACTIONS }
@@ -57,7 +57,7 @@ export const KEY_ACTIONS: WidgetKeyAction[] = [{
 - Users remap in the `widgets` section of `~/.jimcast/keybindings.json`: `"widgets": { "<plugin id>": { "<action id>": "space" } }`; `""` / `null` / `false` unbinds. `ctx.getConfig("key_bindings")` is what `keyLabels` reads.
 - `default` strings: `"space"`, `"shift+h"`, `"ctrl+x"`, `"left"`, `"y"`. Modifiers are matched exactly. Avoid plain arrows / Enter / Escape (navigation owns them). Unparseable defaults are logged at start.
 - Key hints: `const labels = await ctx.keyLabels(pluginId());` then `labels["next"] || "shift+l"` (async; `{}` if unknown; `""` if unbound).
-- A cursor-follow live preview exists only for core's own widgets; plugins get plain key actions.
+- A cursor-follow live preview exists only for core's own panels; plugins get plain key actions.
 - Core reads CLI / key / nav specs once per plugin start: after adding or renaming one, fully quit and relaunch core.
 
 ## Argument patterns
