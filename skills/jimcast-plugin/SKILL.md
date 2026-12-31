@@ -13,7 +13,7 @@ Users interact by keyboard, mouse and CLI. The plugin never draws: it returns a 
 1. Scaffold with `jimcast plugin new <name>` (id `com.example.<name>`; `--id` to change it), or copy the example plugin; rename the package, the id prefix and the state files.
 2. Edit `src/render.ts` (the view), `src/shell.ts` (state + scripts), `src/commands.ts` (CLI + keys), `src/index.ts` (wiring).
 3. `pnpm install && pnpm typecheck && pnpm build`.
-4. `jimcast plugin install . --dev` builds, installs a side-by-side `<id>-dev` copy into the Jimcast home, adds its alias to `config.json` and reloads the app. `jimcast plugin install .` installs the real copy. `--no-build` and `--no-reload` exist (widget-api.md, Install).
+4. `jimcast plugin install . --dev` builds, installs a side-by-side `<id>-dev` copy into the Jimcast home and reloads the app (a dev copy is not added to `config.json`). `jimcast plugin install .` installs the real copy and registers its alias. `--no-build` and `--no-reload` exist (widget-api.md, Install).
 5. Place the alias in a section of `profiles.json`. If new CLI commands or keys do not show up, fully quit and relaunch the app.
 
 ## Mental model

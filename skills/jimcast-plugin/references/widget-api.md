@@ -191,8 +191,8 @@ bootstrapPlugin(plugin);
 `jimcast plugin install <folder> [--dev] [--no-build] [--no-reload] [--home <dir>]` (needs `node` and `pnpm`).
 
 - Builds with `pnpm install && pnpm build`, then copies `dist/`, `dist-backend/` (if present), `package.json`, `manifest.json` (if present) and the `app_config` file (if declared) to `<home>/plugins/<installed name>/`. Stale files are removed. The folder name is always the package `name`; core routes panel ids on it.
-- `--dev` installs a side-by-side copy named `<package name>-dev`, with its own alias and its own plugin data. Only the installed `package.json` is renamed; your source is untouched. Without `--dev` the real copy is installed.
-- Registers `"<alias>": { "use": "<installed name>" }` under `widgets` in `<home>/config.json`. An existing alias is never overwritten.
+- `--dev` installs a side-by-side copy named `<package name>-dev`, with its own plugin data. Only the installed `package.json` is renamed; your source is untouched. Without `--dev` the real copy is installed.
+- Without `--dev`, registers `"<alias>": { "use": "<installed name>" }` under `widgets` in `<home>/config.json`. An existing alias is never overwritten.
 - **Config seeding**: if `package.json` declares `jimcast.config`, every file of that folder is copied to `<home>/plugin-data/<installed name>/<config dir>/` only if it does not exist there yet. User edits survive reinstalls; changed defaults do not reach an existing install.
 - `app_config` is installed with the plugin; merge it into `<home>/config.json` if core does not apply it automatically.
 - `<home>` is `--home`, else `JIMCAST_HOME`, else `~/.jimcast`.

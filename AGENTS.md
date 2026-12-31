@@ -10,10 +10,10 @@ References in `skills/jimcast-plugin/references/` (widget API, content types, sh
 ## Repo map
 
 ```
-plugins/<name>/        real plugins (package name: jim-<name>)
+plugins/<name>/        real plugins (package name: com.jimcast.plugins.<name>)
   src/index.ts           createWidget + definePlugin + bootstrapPlugin
   src/render.ts          the view (WidgetContent tree)
-  src/shell.ts           shell scripts + state reads (pluginDataFile() -> ~/.jimcast/plugin-data/<plugin id>/)
+  src/shell.ts           shell scripts + state reads (pluginDataFile() -> <home>/plugin-data/<plugin id>/)
   src/commands.ts        CLI commands (+ key actions)
 plugins/widget-gallery    complete plugin to copy: tabs, tiles, timer, layout, CLI, keys
 skills/jimcast-plugin/references/   API, content types, recipes, quirks, checklist
@@ -27,7 +27,7 @@ skills/jimcast-plugin/   the AI skill
 
 ```bash
 ./scripts/link-skills.sh                # once, for Claude Code: .claude/skills -> ../skills
-pnpm install                          # needs ../jimcast-sdk checked out next to this repo
+pnpm install                          # the SDK comes from vendor/*.tgz
 pnpm typecheck                        # all plugins
 pnpm build                            # all plugins -> plugins/*/dist/index.mjs
 ./scripts/new-plugin.sh <name>        # scaffold plugins/<name>
@@ -51,8 +51,8 @@ Drive the test app from the CLI with `JIMCAST_HOME=<that home> jimcast ...` (see
 ## Conventions
 
 - One folder = one plugin. Keep plugins self-contained; no cross-plugin imports.
-- Item ids start with `ext…`; CLI spec ids start with `x`. Never reuse core's names.
-- State only via `pluginDataFile()` / `pluginDataDir()` (~/.jimcast/plugin-data/<plugin id>/) or `ctx.storage`. Shell values go through `shq()`.
+- Item ids start with `ext…`; CLI / keys spec ids default to the full widget id: omit them.
+- State only via `pluginDataFile()` / `pluginDataDir()` (<home>/plugin-data/<plugin id>/) or `ctx.storage`. Shell values go through `shq()`.
 - Colors from `ctx.host.theme.colors` with fallbacks.
 - Every plugin README has: install, panel entry JSON, CLI examples.
 - Adding a plugin = new folder + a row in `README.md` and `docs/plugin-catalog.md`.
