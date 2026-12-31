@@ -6,8 +6,9 @@ import {
   type Exec, type Cmd, type SortMode, type InitDir,
   runCmd, listNames, join, parentOf, guarded,
   selectCmd, toggleMarkCmd, openCmd, revealCmd, jumpCmd, loadInitDirs, INIT_DIRS_FILE,
-  TRASH_CONFIRMED_CMD, TRASH_CANCEL_CMD,
+  TRASH_BACKGROUND_CMD, TRASH_CANCEL_CMD,
 } from "./shell.js";
+import { activeJobs, CANCEL_JOBS_CMD, lastResult, runningStatus } from "./jobs.js";
 
 export const OWNS = "extfm";      // item-id prefix (core used `fm:` / `fm-`)
 // CLI / keys / nav spec id. Internal only: the host registers the spec under
@@ -324,7 +325,7 @@ function marksFooter(ctx: ExecutionContext, count: number, confirming: boolean, 
       {
         id: `${OWNS}-act:trash-confirm`, pinned: true,
         attribute: { label1: withKey(`Confirm Trash ${count}`, "confirm_delete"), color1: c.brightRed },
-        action: act(ctx, TRASH_CONFIRMED_CMD, "refresh"),
+        action: act(ctx, TRASH_BACKGROUND_CMD, "refresh"),
       },
       {
         id: `${OWNS}-act:trash-cancel`, pinned: true,
@@ -338,8 +339,25 @@ function marksFooter(ctx: ExecutionContext, count: number, confirming: boolean, 
     };
   }
 
+  const running = runningStatus();
+  if (running) {
+    const canCancel = activeJobs().length > 0;
+    return {
+      id: "marks", height: FOOTER_H, scrollable: false, navigable: canCancel, style,
+      content: { type: "list", datas: [{
+        id: `${OWNS}-act:jobs-cancel`, pinned: true,
+        attribute: {
+          label1: running, color1: c.yellow, textSize1: FONT.sm,
+          labelRight: canCancel ? withKey("Cancel", "cancel_delete") : undefined, colorRight: c.brightRed,
+        },
+        action: canCancel ? act(ctx, CANCEL_JOBS_CMD, "refresh") : undefined,
+      }] },
+    };
+  }
+
   const sortLabel = hints.sort === "date" ? "date" : "A–Z";
-  const status = count > 0
+  const result = count > 0 ? null : lastResult();
+  const status = result ? result.text : count > 0
     ? `${MARK_ICON} ${count} selected`
     : clip
       ? `${clip.count} ${clip.mode === "cut" ? "cut" : "copied"}`
@@ -362,8 +380,8 @@ function marksFooter(ctx: ExecutionContext, count: number, confirming: boolean, 
     content: { type: "list", datas: [{
       id: `${OWNS}-marks-hint`, pinned: true,
       attribute: {
-        label1: status, color1: count > 0 ? c.yellow : c.fg4, textSize1: FONT.sm,
-        labelRight: hint || undefined, colorRight: c.fg4, textSizeRight: FONT.xs,
+        label1: status, color1: result?.failed ? c.brightRed : count > 0 ? c.yellow : c.fg4, textSize1: FONT.sm,
+        labelRight: result ? undefined : hint || undefined, colorRight: c.fg4, textSizeRight: FONT.xs,
       },
     }] },
   };

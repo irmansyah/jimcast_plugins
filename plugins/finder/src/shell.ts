@@ -1,5 +1,6 @@
 // [plugin] finder/src/shell.ts
 import { pluginDataFile, pluginConfigFile, type ExecutionContext } from "@jimcast/sdk";
+import { startJob } from "./jobs.js";
 
 export type Exec = Pick<ExecutionContext, "exec" | "storage">;
 /** A mutation: a shell string, or a function that works on state / runs shell. */
@@ -234,6 +235,17 @@ ${feed}
   if (r.exitCode === 0) await updateState(ctx, (s) => setMarks(s, []));
 };
 
+/** Panel version of zip: runs as a background job. */
+export const ZIP_BACKGROUND_CMD: Cmd = async (ctx) => {
+  const st = await loadState(ctx);
+  const live = await liveOf(ctx, st.marks);
+  await updateState(ctx, (s) => { s.marks = live; });
+  if (!live.length) return;
+  if (await startJob(ctx, "zip", parentOf(live[0]), live) !== "failed") {
+    await updateState(ctx, (s) => setMarks(s, []));
+  }
+};
+
 // ── trash (two steps) ───────────────────────────────────────────────────────
 export const TRASH_ASK_CMD: Cmd = mutate((s) => { s.confirmAt = Date.now(); });
 export const TRASH_CANCEL_CMD: Cmd = mutate((s) => { s.confirmAt = null; });
@@ -256,6 +268,19 @@ export const TRASH_CONFIRMED_CMD: Cmd = async (ctx) => {
   if (r.exitCode === 0) await updateState(ctx, (s) => { s.marks = []; });
 };
 
+/** Panel version of the confirmed Trash: runs as a background job. */
+export const TRASH_BACKGROUND_CMD: Cmd = async (ctx) => {
+  const st = await loadState(ctx);
+  const ok = isConfirming(st);
+  await updateState(ctx, (s) => { s.confirmAt = null; });
+  if (!ok) return;
+  const live = await liveOf(ctx, st.marks);
+  if (!live.length) { await updateState(ctx, (s) => { s.marks = []; }); return; }
+  if (await startJob(ctx, "trash", "", live) !== "failed") {
+    await updateState(ctx, (s) => { s.marks = s.marks.filter((m) => !live.includes(m)); });
+  }
+};
+
 // ── copy / cut / paste ──────────────────────────────────────────────────────
 /** Takes the marked set if there is one, else `path` (the cursor row). */
 export const yankCmd = (mode: "copy" | "cut", path: string): Cmd => async (ctx) => {
@@ -265,26 +290,11 @@ export const yankCmd = (mode: "copy" | "cut", path: string): Cmd => async (ctx) 
   await updateState(ctx, (s) => { s.clip = { mode, paths: src }; setMarks(s, []); });
 };
 
-/** Paste into `dir`. Never overwrites: clashes become "name 2.ext". Cut empties the clipboard. */
+/** Paste into `dir` in the background. Never overwrites: clashes become "name 2.ext". Cut empties the clipboard. */
 export const pasteCmd = (dir: string): Cmd => async (ctx) => {
   const st = await loadState(ctx);
   if (!st.clip || !st.clip.paths.length) return;
   const { mode, paths } = st.clip;
-  await ctx.exec(`
-d=${shq(dir)}; mode=${mode}
-[ -d "$d" ] || exit 0
-for s in ${paths.map(shq).join(" ")}; do
-  [ -e "$s" ] || continue
-  case "$d/" in "$s"/*) continue;; esac
-  if [ "$mode" = cut ] && [ "$(dirname "$s")" = "$d" ]; then continue; fi
-  n=$(basename "$s")
-  ext=$(printf %s "$n" | sed -n 's/^..*\\(\\.[^.]*\\)$/\\1/p')
-  base=$(printf %s "$n" | sed 's/^\\(..*\\)\\.[^.]*$/\\1/')
-  t="$d/$n"; i=2
-  while [ -e "$t" ]; do t="$d/$base $i$ext"; i=$((i+1)); done
-  if [ "$mode" = cut ]; then mv "$s" "$t"; else cp -R "$s" "$t"; fi
-done
-exit 0
-`);
+  await startJob(ctx, mode, dir, paths);
   await updateState(ctx, (s) => { if (mode === "cut") s.clip = null; s.confirmAt = null; });
 };

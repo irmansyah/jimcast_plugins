@@ -6,20 +6,30 @@
   "type": "module",
   "main": "dist/index.mjs",
   "scripts": {
-    "build": "tsdown",
+    "build": "tsdown && cp -R icons dist/",
     "dev": "tsdown --watch",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
   },
   "jimcast": {
-    "capabilities": ["shell", "widget-cli", "widget-keys"],
-    "core_commands": ["view"],
-    "config": "config"
+    "capabilities": [
+      "shell",
+      "widget-cli",
+      "widget-keys",
+      "island"
+    ],
+    "core_commands": [
+      "view"
+    ],
+    "config": "config",
+    "icon": "dist/icons/finder.svg"
   },
   "devDependencies": {
-    "@jimcast/sdk": "link:../../../jimcast-sdk/packages/sdk",
     "@jimcast/protocol": "link:../../../jimcast-sdk/packages/protocol",
+    "@jimcast/sdk": "link:../../../jimcast-sdk/packages/sdk",
     "@types/node": "^22.0.0",
     "tsdown": ">=0.15.0",
-    "typescript": "^5.6.0"
+    "typescript": "^5.6.0",
+    "vitest": "^4.1.12"
   }
 }

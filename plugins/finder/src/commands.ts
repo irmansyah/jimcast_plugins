@@ -10,6 +10,8 @@ import {
   CLEAR_MARKS_CMD, ZIP_MARKED_CMD, TRASH_ASK_CMD, TRASH_CANCEL_CMD, TRASH_CONFIRMED_CMD,
   TOGGLE_HIDDEN_CMD, TOGGLE_SORT_CMD, TOGGLE_PICKER_CMD, yankCmd, pasteCmd, openCmd, revealCmd,
 } from "./shell.js";
+import { TRASH_BACKGROUND_CMD, ZIP_BACKGROUND_CMD } from "./shell.js";
+import { activeJobs, cancelJobs, CANCEL_JOBS_CMD, clearResult, usePanel } from "./jobs.js";
 
 // ═══ CLI: `jimcast panel command <widget> <command> [args...]` ═════════════
 // <widget> is the widget's catalog alias or its full id
@@ -187,6 +189,10 @@ export const CLI_COMMANDS: WidgetCliCommand[] = [
   },
 
   {
+    id: "cancel", title: "Cancel running copy / move jobs",
+    run: async () => `Cancelled ${cancelJobs()} job(s).`,
+  },
+  {
     id: "zip", title: "Zip the marked items next to the first one",
     async run(ctx) {
       await needMarks(ctx);
@@ -262,7 +268,7 @@ async function keyTarget(ctx: WidgetKeyContext): Promise<string | null> {
   return st.selected === st.home ? null : st.selected;
 }
 
-export const KEY_ACTIONS: WidgetKeyAction[] = [
+const ACTIONS: WidgetKeyAction[] = [
   {
     id: "select", title: "Mark / unmark the row under the cursor", default: "space",
     async run(ctx) {
@@ -353,12 +359,12 @@ export const KEY_ACTIONS: WidgetKeyAction[] = [
     async run(ctx) {
       const st = await readFinderStatus(ctx);
       if (st.marked.length) {
-        await ctx.dispatch(cliItem(ctx, "zip", ZIP_MARKED_CMD), keepFocus(ctx));
+        await ctx.dispatch(cliItem(ctx, "zip", ZIP_BACKGROUND_CMD), keepFocus(ctx));
         return;
       }
       const p = await keyTarget(ctx);
       if (!p) return;
-      await ctx.dispatch(cliItem(ctx, "zip-row", seq(markCmd(p), ZIP_MARKED_CMD)), keepFocus(ctx));
+      await ctx.dispatch(cliItem(ctx, "zip-row", seq(markCmd(p), ZIP_BACKGROUND_CMD)), keepFocus(ctx));
     },
   },
   {
@@ -369,14 +375,23 @@ export const KEY_ACTIONS: WidgetKeyAction[] = [
     id: "confirm_delete", title: "Confirm the pending Trash", default: "shift+y",
     async run(ctx) {
       if (!(await readFinderStatus(ctx)).confirming) return;
-      await ctx.dispatch(cliItem(ctx, "trash-confirm", TRASH_CONFIRMED_CMD));
+      await ctx.dispatch(cliItem(ctx, "trash-confirm", TRASH_BACKGROUND_CMD));
     },
   },
   {
-    id: "cancel_delete", title: "Cancel the pending Trash", default: "n",
+    id: "cancel_delete", title: "Cancel the pending Trash, or a running copy / move", default: "n",
     async run(ctx) {
-      if (!(await readFinderStatus(ctx)).confirming) return;
-      await ctx.dispatch(cliItem(ctx, "trash-cancel", TRASH_CANCEL_CMD));
+      if ((await readFinderStatus(ctx)).confirming) {
+        await ctx.dispatch(cliItem(ctx, "trash-cancel", TRASH_CANCEL_CMD));
+      } else if (activeJobs().length) {
+        await ctx.dispatch(cliItem(ctx, "jobs-cancel", CANCEL_JOBS_CMD), keepFocus(ctx));
+      }
     },
   },
 ];
+
+/** Every key press dismisses the last result and remembers how to redraw the panel. */
+export const KEY_ACTIONS: WidgetKeyAction[] = ACTIONS.map((a) => ({
+  ...a,
+  run: (ctx: WidgetKeyContext) => { clearResult(); usePanel(ctx.dispatch); return a.run(ctx); },
+}));

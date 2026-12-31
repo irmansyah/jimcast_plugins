@@ -57,11 +57,11 @@ jimcast panel command com.jimcast.plugins.finder zip
 jimcast panel command com.jimcast.plugins.finder trash --yes
 jimcast panel command com.jimcast.plugins.finder open ~/Pictures
 ```
-Other commands: `path`, `marked`, `cd`, `unmark`, `toggle`, `clear`, `hidden`, `launch`, `reveal`.
+Other commands: `cancel`, `path`, `marked`, `cd`, `unmark`, `toggle`, `clear`, `hidden`, `launch`, `reveal`.
 
 ## Keys
 `space` mark · `shift+v` mark all · `shift+h` hidden · `y` copy · `x` cut · `p` paste · `d` trash ·
-`shift+y` confirm · `n` cancel · `z` zip · `u` unmark · `h` / `l` parent / into (new, see below).
+`shift+y` confirm · `n` cancel (Trash prompt, else running copy/move) · `z` zip · `u` unmark · `h` / `l` parent / into (new, see below).
 
 ## Differences from the built-in
 - Ids: widget `com.jimcast.plugins.finder`, CLI/keys spec `com.jimcast.plugins.finder`, item prefix `extfm`.
