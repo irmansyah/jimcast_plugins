@@ -4,7 +4,7 @@
 
 - macOS, jimcast-core installed and running
 - Node 20+, pnpm 9+
-- `jimcast-sdk` checked out next to this repo: `../jimcast-sdk` (the one place to change when the SDK is published: `pnpm.overrides` in the root `package.json`)
+- The SDK comes from the packed tarballs in `vendor/` (overrides in `pnpm-workspace.yaml`). After an SDK change, rebuild and repack them, then `pnpm install --force`
 
 ## 1. Run a plugin
 
@@ -13,13 +13,13 @@ pnpm install
 ./scripts/install.sh plugins/pomodoro
 ```
 
-`install.sh` builds the plugin and copies `dist/` + `package.json` (plus `dist-backend/`, `manifest.json`, `config.json` when present) to `~/.jimcast/plugins/com.jimcast.plugins.pomodoro/`.
+`install.sh` builds the plugin and copies `dist/` + `package.json` (plus `dist-backend/`, `manifest.json` and the `app_config` file when present) to `~/.jimcast/plugins/com.jimcast.plugins.pomodoro/`. A `config/` folder is seeded into the plugin's data dir without overwriting.
 It auto-detects native (`tsdown.config.ts`) vs react (`vite.config.ts`) plugins; see [architecture](architecture.md#plugin-flavors).
 `./scripts/install.sh --all` installs everything; `--no-build` copies the last build.
-Reload jimcast-core, then add the panel to `config_section.json`:
+Add an alias under `widgets` in `config.json`, place it in `profiles.json`, then reload jimcast-core:
 
 ```json
-{ "id": "com.jimcast.plugins.pomodoro.pomodoro", "label": "Pomodoro", "kind": "external-component" }
+"widgets": { "pomodoro": { "use": "com.jimcast.plugins.pomodoro" } }
 ```
 
 ## 2. Make your own

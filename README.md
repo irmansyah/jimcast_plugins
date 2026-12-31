@@ -126,7 +126,8 @@ bootstrapPlugin(plugin);
 - **Widgets are data, not HTML.** No framework, no DOM, native look and keyboard navigation for free.
 - **One id.** The plugin id (`package.json` `name`) is the id of the main widget, the CLI and the keys. Extra widgets are `<plugin id>.<local id>`. The CLI is addressed by the plugin id or a catalog alias.
 - **Stateless.** State lives in plain files under `~/.jimcast/plugin-data/<plugin id>/`, built only with `pluginDataDir()` / `pluginDataFile(name)` from the SDK (or in `ctx.storage` for pure UI state), so it is inspectable and scriptable.
-- **Every widget gets a CLI.** `jimcast panel command <alias> …` drives the same actions as a click.
+- **Widgets can declare a CLI.** `jimcast panel command <alias> …` drives the same actions as a click.
+- **Island.** A plugin can show status and progress rows outside the command bar (`island` capability).
 
 ## Reference
 
@@ -137,7 +138,7 @@ More: [docs/getting-started.md](docs/getting-started.md), [docs/architecture.md]
 
 ## Plugin ideas (good first PRs)
 
-clipboard history · weather · docker containers · git branches · now-playing + media keys · port killer ·
+weather · docker containers · now-playing + media keys · port killer ·
 kubectl contexts · world clock · unit/currency converter · password-store picker · Homebrew updates · GitHub notifications
 
 ## Status

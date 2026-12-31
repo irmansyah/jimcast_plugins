@@ -17,8 +17,9 @@ click / Enter on a row        ── invokeWidgetAction(fnId) ─▶ runs your c
 - **Widget**: `createWidget({ id, section, render, cli?, keys? })`. Pure view over state.
 - **Item**: a row/tile/button. `id`, `attribute` (labels, colors), `style`, `action`.
 - **Action**: `{ run, then }`. `run` is a closure in your process; `then` tells core what to do next.
-- **State**: files in `~/.jimcast/plugin-data/<plugin id>/` (via `pluginDataFile()`), or `ctx.storage` for UI state. Re-read each render, so the CLI, keys, clicks and
+- **State**: files in `<home>/plugin-data/<plugin id>/` (via `pluginDataFile()`), or `ctx.storage` for UI state. Re-read each render, so the CLI, keys, clicks and
   hand-edits all see the same truth.
+- **Island**: optional `island(ctx)` rows shown in a pill outside the bar; needs the `island` capability.
 - **CLI / keys**: specs attached to the widget; both go through `ctx.dispatch` so they behave like a click.
 
 ## Why this shape
@@ -30,7 +31,7 @@ click / Enter on a row        ── invokeWidgetAction(fnId) ─▶ runs your c
 ## Repo layout
 
 See [`AGENTS.md`](../AGENTS.md). Plugins are self-contained and share only `tsconfig.base.json`.
-The SDK path is set once in the root `package.json` (`pnpm.overrides`).
+The SDK is overridden to the tarballs in `vendor/` in `pnpm-workspace.yaml`.
 
 ## Plugin flavors
 
@@ -45,5 +46,5 @@ The SDK path is set once in the root `package.json` (`pnpm.overrides`).
 `manifest.json` and `config.json` are copied too when the plugin has them.
 The destination folder is always the **package name** (core routes on it), not the repo folder name.
 
-React plugins use `@jimcast/react-sdk` (`jimcast-sdk/packages/react-sdk`). If you add one here, add a
-`link:` override for it next to the other two in the root `package.json` (`pnpm.overrides`).
+React plugins use `@jimcast/react-sdk` (`jimcast-sdk/packages/react-sdk`). If you add one here, add an
+override for it next to the other two in `pnpm-workspace.yaml`.
