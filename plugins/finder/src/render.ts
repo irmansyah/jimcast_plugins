@@ -5,7 +5,7 @@ import { fileCategory, type FileCategory } from "./colors.js";
 import {
   type Exec, type Cmd, type SortMode, type InitDir,
   runCmd, listNames, join, parentOf, guarded,
-  selectCmd, toggleMarkCmd, openCmd, revealCmd, jumpCmd, loadInitDirs, INIT_DIRS_FILE,
+  selectCmd, toggleMarkCmd, revealCmd, jumpCmd, loadInitDirs, INIT_DIRS_FILE,
   TRASH_BACKGROUND_CMD, TRASH_CANCEL_CMD,
 } from "./shell.js";
 import { activeJobs, CANCEL_JOBS_CMD, lastResult, runningStatus } from "./jobs.js";
@@ -157,7 +157,7 @@ const selectItem = (
       color1: color,
       colorRight: isDir ? color : c.fg4,
     },
-    action: openOnEnter ? act(ctx, openCmd(path), "dismiss") : act(ctx, selectCmd(path), "refresh"),
+    action: openOnEnter ? act(ctx, async () => { await ctx.openFile(path); }, "dismiss") : act(ctx, selectCmd(path), "refresh"),
     clickAction: openOnEnter
       ? act(ctx, guarded(`mark:${path}`, toggleMarkCmd(path)), "refresh")
       : undefined,
@@ -270,7 +270,7 @@ function previewColumn(
     {
       id: `${OWNS}-pv-open`, pinned: true,
       attribute: { label1: "Open", labelRight: "↵", color1: c.blue, colorRight: c.fg4 },
-      action: act(ctx, openCmd(path), "dismiss"),
+      action: act(ctx, async () => { await ctx.openFile(path); }, "dismiss"),
     },
     {
       id: `${OWNS}-pv-reveal`, pinned: true,

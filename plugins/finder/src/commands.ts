@@ -8,7 +8,7 @@ import {
   shq, parentOf, seq, guarded, loadState, loadInitDirs, HOME,
   selectCmd, leftCmd, rightCmd, markCmd, unmarkCmd, toggleMarkCmd, selectAllCmd,
   CLEAR_MARKS_CMD, ZIP_MARKED_CMD, TRASH_ASK_CMD, TRASH_CANCEL_CMD, TRASH_CONFIRMED_CMD,
-  TOGGLE_HIDDEN_CMD, TOGGLE_SORT_CMD, TOGGLE_PICKER_CMD, yankCmd, pasteCmd, openCmd, revealCmd,
+  TOGGLE_HIDDEN_CMD, TOGGLE_SORT_CMD, TOGGLE_PICKER_CMD, yankCmd, pasteCmd, revealCmd,
 } from "./shell.js";
 import { TRASH_BACKGROUND_CMD, ZIP_BACKGROUND_CMD } from "./shell.js";
 import { activeJobs, cancelJobs, CANCEL_JOBS_CMD, clearResult, usePanel } from "./jobs.js";
@@ -235,7 +235,7 @@ export const CLI_COMMANDS: WidgetCliCommand[] = [
   {
     id: "launch", args: ["[paths...]"], title: "Open with the default macOS app (default: the selection)",
     async run(ctx) {
-      for (const p of await targetsOrSelection(ctx)) await ctx.exec(openCmd(p));
+      for (const p of await targetsOrSelection(ctx)) await ctx.openFile(p);
       return null;
     },
   },
