@@ -355,7 +355,7 @@ function marksFooter(ctx: ExecutionContext, count: number, confirming: boolean, 
       },
     ];
     return {
-      id: "marks", height: FOOTER_H, scrollable: false, navigable: true, style,
+      id: "marks", footer: true, height: FOOTER_H, scrollable: false, navigable: true, style,
       content: { type: "grid-3", datas: confirmDatas },
     };
   }
@@ -364,7 +364,7 @@ function marksFooter(ctx: ExecutionContext, count: number, confirming: boolean, 
   if (running) {
     const canCancel = activeJobs().length > 0;
     return {
-      id: "marks", height: FOOTER_H, scrollable: false, navigable: canCancel, style,
+      id: "marks", footer: true, height: FOOTER_H, scrollable: false, navigable: canCancel, style,
       content: { type: "list", datas: [{
         id: `${OWNS}-act:jobs-cancel`, pinned: true,
         attribute: {
@@ -397,7 +397,7 @@ function marksFooter(ctx: ExecutionContext, count: number, confirming: boolean, 
       ]);
 
   return {
-    id: "marks", height: FOOTER_H, scrollable: false, navigable: false, style,
+    id: "marks", footer: true, height: FOOTER_H, scrollable: false, navigable: false, style,
     content: { type: "list", datas: [{
       id: `${OWNS}-marks-hint`, pinned: true,
       attribute: {
