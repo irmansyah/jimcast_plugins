@@ -80,6 +80,10 @@ Both need the island to be enabled. The panel footer shows the running status an
 redraws every second once a key has been pressed. Panel refresh is not yet
 confirmed in the running app.
 
+## Opening files
+Files open through `ctx.openFile`, so `open_with` in `config.json` decides the app or editor. The cursor
+starts on the current entry.
+
 ## Tests
 Run `pnpm test` in `plugins/finder` (vitest, files in `test/`).
 
